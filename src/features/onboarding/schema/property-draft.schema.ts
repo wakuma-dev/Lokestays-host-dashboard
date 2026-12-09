@@ -72,7 +72,7 @@ const propertyLocationSchema = z.object({
   city: z.string().trim().min(1, {
     message: "City is required.",
   }),
-  neighborhood: z.string().trim(),
+  neighborhood: z.string().trim().nullable().optional(),
 });
 export const propertyPricingSchema = z.object({
   pricePerNight: z

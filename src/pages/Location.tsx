@@ -86,6 +86,10 @@ function createPropertyLocation(
     properties.state ??
     "";
   const address = formatAddress(feature);
+  const neighborhood = properties.district?.trim() ||
+                       properties.locality?.trim() ||
+                       properties.suburb?.trim() || 
+                       null;
   if (!city.trim() || !address.trim()) {
     return null;
   }
@@ -93,13 +97,9 @@ function createPropertyLocation(
     latitude: position.latitude,
     longitude: position.longitude,
     address,
-    city,
-    neighborhood:
-      properties.district ??
-      properties.locality ??
-      properties.suburb ??
-      "",
-  };
+    city: city.trim(),
+    neighborhood
+    };
 }
 function MapControls() {
   const map = useMap();
@@ -196,6 +196,24 @@ function LocationComponent() {
   const [searchError, setSearchError] = useState<string | null>(
     null,
   );
+  useEffect(() => {
+    if (savedLocation) {
+      return;
+    }
+    setLocation({
+      latitude: position.latitude,
+      longitude: position.longitude,
+      address,
+      city: "Addis Ababa",
+      neighborhood: null,
+    });
+  }, [
+    address,
+    position.latitude,
+    position.longitude,
+    savedLocation,
+    setLocation,
+  ]);
   const handlePositionChange = useCallback(
     (newPosition: LocationCoordinates) => {
       const hasMoved =
@@ -207,7 +225,6 @@ function LocationComponent() {
         return;
       }
       setPosition(newPosition);
-      setLocation(null);
     },
     [
       position.latitude,
@@ -352,12 +369,18 @@ function LocationComponent() {
   function handleLocationSelect(feature: PhotonFeature) {
     const [longitude, latitude] =
       feature.geometry.coordinates;
-    setLocation(null);
-    setPosition({
+    const selectedPosition = {
       latitude,
       longitude,
-    });
-    setAddress(formatAddress(feature));
+    };
+    const selectedAddress = formatAddress(feature);
+    const propertyLocation = createPropertyLocation(
+      feature,
+      selectedPosition,
+    );
+    setPosition(selectedPosition);
+    setAddress(selectedAddress);
+    setLocation(propertyLocation);
     setSearchQuery("");
     setSuggestions([]);
     setSearchError(null);

@@ -24,7 +24,7 @@ export interface Properties {
     longitude: number;
     address: string;
     city: string;
-    neighborhood: string;
+    neighborhood?: string | null;
   } | null;
   guestCapacity: number;
   bedrooms: number;

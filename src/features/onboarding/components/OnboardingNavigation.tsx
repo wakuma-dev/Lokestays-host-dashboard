@@ -3,6 +3,7 @@ import {
   useNavigate,
   useRouterState,
 } from "@tanstack/react-router";
+import { FirebaseError } from "firebase/app";
 import { onboardingSteps } from "@/features/onboarding";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
@@ -58,12 +59,21 @@ function OnboardingNavigationComponent({
         if (!currentUser) {
           throw new Error("Authentication required.");
         }
-        const existingDraft = await getPropertyDraftById(
-          existingDraftId,
-          currentUser.uid,
-        );
-        if (existingDraft?.status === "draft") {
-          return existingDraftId;
+        try {
+          const existingDraft = await getPropertyDraftById(
+            existingDraftId,
+            currentUser.uid,
+          );
+          if (existingDraft?.status === "draft") {
+            return existingDraftId;
+          }
+        } catch (error: unknown) {
+          if (
+            !(error instanceof FirebaseError) ||
+            error.code !== "permission-denied"
+          ) {
+            throw error;
+          }
         }
         useOnboardingStore.getState().resetOnboarding();
       }
@@ -89,18 +99,23 @@ function OnboardingNavigationComponent({
       const currentDraftId = await ensurePropertyDraft();
       const state = useOnboardingStore.getState();
       const propertyLocation = state.location;
+      if (
+        !propertyLocation ||
+        !Number.isFinite(propertyLocation.latitude) ||
+        !Number.isFinite(propertyLocation.longitude)
+      ) {
+        throw new Error(
+          "Please select a valid property location before submitting.",
+        );
+      }
       const location =
-        propertyLocation &&
-        propertyLocation.latitude !== null &&
-        propertyLocation.longitude !== null
-          ? {
-              latitude: propertyLocation.latitude,
-              longitude: propertyLocation.longitude,
-              address: propertyLocation.address,
-              city: propertyLocation.city,
-              neighborhood: propertyLocation.neighborhood,
-            }
-          : null;
+        {
+          latitude: propertyLocation.latitude,
+          longitude: propertyLocation.longitude,
+          address: propertyLocation.address,
+          city: propertyLocation.city,
+          neighborhood: propertyLocation.neighborhood,
+        };
       await updatePropertyDraft(currentDraftId, {
         structure: state.structure,
         privacyType: state.privacyType,

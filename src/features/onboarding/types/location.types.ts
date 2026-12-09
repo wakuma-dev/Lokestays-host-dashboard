@@ -1,7 +1,7 @@
 export interface PropertyLocation {
   readonly city: string;
-  readonly neighborhood: string;
+  readonly neighborhood?: string | null;
   readonly address: string;
-  readonly latitude: number | null;
-  readonly longitude: number | null;
+  readonly latitude: number;
+  readonly longitude: number;
 }

@@ -17,7 +17,7 @@ const propertyLocationSchema = z.object({
   longitude: z.number().min(-180).max(180),
   address: z.string().trim().min(1),
   city: z.string().trim().min(1),
-  neighborhood: z.string().trim(),
+  neighborhood: z.string().trim().nullable().optional(),
 });
 export const updatePropertyDraftSchema = z
   .object({

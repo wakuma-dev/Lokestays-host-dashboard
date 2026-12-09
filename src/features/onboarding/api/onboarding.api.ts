@@ -10,6 +10,7 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore";
+import { FirebaseError } from "firebase/app";
 import { z } from "zod";
 import { auth } from "@/lib/firebase/auth";
 import { db } from "@/lib/firebase/firestore";
@@ -37,7 +38,7 @@ const submissionRequirementsSchema = z.object({
     longitude: z.number().min(-180).max(180),
     address: z.string().trim().min(1),
     city: z.string().trim().min(1),
-    neighborhood: z.string(),
+    neighborhood: z.string().trim().nullable().optional(),
   }),
   photos: z
     .array(
@@ -121,6 +122,12 @@ export async function getPropertyDraftById(
     if (
       error instanceof Error &&
       error.message.includes("Authorization failure")
+    ) {
+      throw error;
+    }
+    if (
+      error instanceof FirebaseError &&
+      error.code === "permission-denied"
     ) {
       throw error;
     }

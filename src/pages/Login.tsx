@@ -8,24 +8,6 @@ import { MyInput, useLogin, loginSchema, type LoginDataType } from "@/features/a
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/toast";
-import bgBanner from "../assets/21623311c7ad4b1db37c519b394f0eeb.jpg";
-const bgStyle: React.CSSProperties = {
-   backgroundImage: `
-  linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.6) 0%,
-    rgba(0, 0, 0, 0.6) 60%,
-    rgba(0, 0, 0, 0.4) 85%,
-    rgba(0, 0, 0, 0.2) 100%
-  ),
-  url(${bgBanner})
-`,
-    backgroundRepeat: "no-repeat",
-    backgroundPosition: "center",
-    backgroundSize: "cover",
-    width: "100vw",
-    height: "100vh"
-}
 const AUTO_COMPLETE: Record<keyof LoginDataType, string> = {
   email: "email",
   password: "current-password"
@@ -98,9 +80,9 @@ export default function Login(){
     }
   });
   return (
-    <main className="w-full fixed inset-0 h-dvh flex items-center justify-center
+    <main className="w-full bg-[#FDFDFD] text-[#111111] dark:text-[#ffffff] dark:bg-[#0A0A0A] fixed inset-0 h-dvh flex items-center justify-center
                      overflow-hidden overscroll-none"
-                     style={bgStyle}>
+                     >
       <Helmet>
         <title>Log in - Host dashboard | LokeStays</title>
         <meta
