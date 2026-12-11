@@ -15,7 +15,7 @@ const AUTO_COMPLETE: Record<keyof RegisterDataType, string> = {
      confirmPassword: "new-password",
      agreeTerms: "off"
 }
-import bgBanner from "../assets/21623311c7ad4b1db37c519b394f0eeb.jpg";
+import bgBanner from "../assets/destination/feccf23a5aef33f91b58de03d5b49c7a.jpg";
 const bgStyle: React.CSSProperties = {
    backgroundImage: `
   linear-gradient(
