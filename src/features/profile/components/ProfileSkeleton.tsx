@@ -7,7 +7,8 @@ export default function ProfileSkeleton() {
       role="status"
       aria-busy="true"
       aria-label="Loading profile"
-      className="flex flex-col space-y-4">
+      className="flex flex-col space-y-4"
+    >
       <div aria-hidden="true" className="flex flex-col gap-3">
         <div className="w-full flex flex-1 flex-col items-center gap-8 lg:flex-row lg:items-stretch">
           <div className="flex w-full flex-col items-center gap-4 lg:w-[400px] lg:items-start">
@@ -37,7 +38,7 @@ export default function ProfileSkeleton() {
         </div>
         <div className="hidden lg:block border border-b dark:border-[#CDC6B9] mt-4" />
       </div>
-      { }
+      {}
       <div aria-hidden="true" className="lg:py-2">
         <Card className="border-0 ring-0 shadow-none">
           <CardHeader>

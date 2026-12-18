@@ -21,10 +21,7 @@ export async function uploadPropertyPhotos(
   if (files.length === 0) {
     throw new Error("At least one photo is required.");
   }
-  if (
-    !Number.isInteger(startingPosition) ||
-    startingPosition < 0
-  ) {
+  if (!Number.isInteger(startingPosition) || startingPosition < 0) {
     throw new Error("Invalid starting photo position.");
   }
   const uploadedPhotos: PropertyPhoto[] = [];
@@ -39,11 +36,7 @@ export async function uploadPropertyPhotos(
       const file = files[currentIndex];
       const position = startingPosition + currentIndex;
       try {
-        const uploadedPhoto = await uploadPropertyPhoto(
-          file,
-          position,
-          signal,
-        );
+        const uploadedPhoto = await uploadPropertyPhoto(file, position, signal);
         uploadedPhotos.push(uploadedPhoto);
       } catch (error: unknown) {
         if (signal?.aborted) {
@@ -60,10 +53,7 @@ export async function uploadPropertyPhotos(
       }
     }
   }
-  const workerCount = Math.min(
-    MAX_CONCURRENT_UPLOADS,
-    files.length,
-  );
+  const workerCount = Math.min(MAX_CONCURRENT_UPLOADS, files.length);
   const workerResults = await Promise.allSettled(
     Array.from({ length: workerCount }, () => uploadWorker()),
   );

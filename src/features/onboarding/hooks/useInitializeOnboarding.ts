@@ -10,14 +10,14 @@ interface UseInitializeOnboardingResult {
   readonly error: Error | null;
 }
 export function useInitializeOnboarding(
-  draftId: string
+  draftId: string,
 ): UseInitializeOnboardingResult {
   const [_, startTransition] = useTransition();
   const user = useAuthStore((state) => state.user);
   const authLoading = useAuthStore((state) => state.loading);
   const hydrateDraft = useOnboardingStore((state) => state.hydrateDraft);
   const resetStore = useOnboardingStore((state) => state.resetOnboarding);
-   const hostId = user?.uid?.trim() ?? "";
+  const hostId = user?.uid?.trim() ?? "";
   const sanitizedDraftId = draftId?.trim() ?? "";
   const draftQuery = usePropertyDraft(sanitizedDraftId, hostId);
   const [hydratedKey, setHydratedKey] = useState<string | null>(null);
@@ -81,10 +81,19 @@ export function useInitializeOnboarding(
     draftQuery.isSuccess &&
     draftQuery.data === null;
   const isErrorState = draftQuery.isError;
-  const isReady = !isUnauthenticated && !isNotFound && !isErrorState && hydratedKey === currentKey;
+  const isReady =
+    !isUnauthenticated &&
+    !isNotFound &&
+    !isErrorState &&
+    hydratedKey === currentKey;
   const isInitializing =
     authLoading ||
-    (Boolean(user) && Boolean(sanitizedDraftId) && !isUnauthenticated && !isNotFound && !isErrorState && !isReady);
+    (Boolean(user) &&
+      Boolean(sanitizedDraftId) &&
+      !isUnauthenticated &&
+      !isNotFound &&
+      !isErrorState &&
+      !isReady);
   return {
     isInitializing,
     isReady,

@@ -6,12 +6,16 @@ export const profileSchema = z.object({
   fullName: z
     .string()
     .min(1, { message: "Full name is required" })
-    .max(MAX_NAME_LENGTH, { message: `Full name cannot exceed ${MAX_NAME_LENGTH} characters` })
+    .max(MAX_NAME_LENGTH, {
+      message: `Full name cannot exceed ${MAX_NAME_LENGTH} characters`,
+    })
     .trim(),
   email: z
     .string()
     .email({ message: "Invalid email address format" })
-    .max(MAX_EMAIL_LENGTH, { message: `Email cannot exceed ${MAX_EMAIL_LENGTH} characters` })
+    .max(MAX_EMAIL_LENGTH, {
+      message: `Email cannot exceed ${MAX_EMAIL_LENGTH} characters`,
+    })
     .toLowerCase()
     .trim(),
 });

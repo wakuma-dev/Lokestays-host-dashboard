@@ -15,7 +15,7 @@ export function MobileMenu({
   const toggleSidebar = useMenuStore((state) => state.toggleCollapse);
   return (
     <>
-      { }
+      {}
       <Button
         type="button"
         variant="ghost"
@@ -28,19 +28,19 @@ export function MobileMenu({
           rounded-lg text-gray-700
           hover:bg-[#f3f4f6]
           hover:dark:bg-[#18181b]
-          dark:text-gray-200 
+          dark:text-gray-200
           lg:inline-flex
         "
       >
         <Menu className="size-5" aria-hidden="true" />
       </Button>
-      { }
+      {}
       <div className="lg:hidden">
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          onClick={() => onOpenChange(true)}  
+          onClick={() => onOpenChange(true)}
           aria-label="Open navigation menu"
           aria-expanded={isOpen}
           className="
@@ -94,7 +94,7 @@ export function MobileMenu({
                     "
                   >
                     <h2 className="text-xl font-bold tracking-wide">
-                      Lokestays 
+                      Lokestays
                     </h2>
                     <Button
                       type="button"

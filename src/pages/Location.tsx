@@ -1,20 +1,8 @@
 import { memo, useCallback, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import {
-  MapContainer,
-  TileLayer,
-  useMap,
-  useMapEvents,
-} from "react-leaflet";
+import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import type { LatLng } from "leaflet";
-import {
-  Home,
-  MapPin,
-  Minus,
-  Plus,
-  Search,
-  LoaderCircle,
-} from "lucide-react";
+import { Home, MapPin, Minus, Plus, Search, LoaderCircle } from "lucide-react";
 import { z } from "zod";
 import { useOnboardingStore } from "../features/onboarding/store/onboardingStore";
 import type { PropertyLocation } from "../features/onboarding/types/location.types";
@@ -55,10 +43,7 @@ const MAX_ZOOM = 19;
 const PHOTON_API = "https://photon.komoot.io";
 function formatAddress(feature: PhotonFeature): string {
   const properties = feature.properties;
-  const street = [
-    properties.housenumber,
-    properties.street,
-  ]
+  const street = [properties.housenumber, properties.street]
     .filter(Boolean)
     .join(" ");
   return [
@@ -70,8 +55,7 @@ function formatAddress(feature: PhotonFeature): string {
     properties.country,
   ]
     .filter(
-      (value, index, array) =>
-        Boolean(value) && array.indexOf(value) === index,
+      (value, index, array) => Boolean(value) && array.indexOf(value) === index,
     )
     .join(", ");
 }
@@ -80,16 +64,13 @@ function createPropertyLocation(
   position: LocationCoordinates,
 ): PropertyLocation | null {
   const properties = feature.properties;
-  const city =
-    properties.city ??
-    properties.county ??
-    properties.state ??
-    "";
+  const city = properties.city ?? properties.county ?? properties.state ?? "";
   const address = formatAddress(feature);
-  const neighborhood = properties.district?.trim() ||
-                       properties.locality?.trim() ||
-                       properties.suburb?.trim() || 
-                       null;
+  const neighborhood =
+    properties.district?.trim() ||
+    properties.locality?.trim() ||
+    properties.suburb?.trim() ||
+    null;
   if (!city.trim() || !address.trim()) {
     return null;
   }
@@ -98,8 +79,8 @@ function createPropertyLocation(
     longitude: position.longitude,
     address,
     city: city.trim(),
-    neighborhood
-    };
+    neighborhood,
+  };
 }
 function MapControls() {
   const map = useMap();
@@ -134,14 +115,9 @@ function MapControls() {
 }
 interface MapPositionProps {
   readonly position: LocationCoordinates;
-  readonly onPositionChange: (
-    position: LocationCoordinates,
-  ) => void;
+  readonly onPositionChange: (position: LocationCoordinates) => void;
 }
-function MapPosition({
-  position,
-  onPositionChange,
-}: MapPositionProps) {
+function MapPosition({ position, onPositionChange }: MapPositionProps) {
   const map = useMap();
   useEffect(() => {
     const currentCenter = map.getCenter();
@@ -149,11 +125,9 @@ function MapPosition({
       Math.abs(currentCenter.lat - position.latitude) > 0.000001 ||
       Math.abs(currentCenter.lng - position.longitude) > 0.000001;
     if (hasMoved) {
-      map.flyTo(
-        [position.latitude, position.longitude],
-        map.getZoom(),
-        { duration: 0.8 },
-      );
+      map.flyTo([position.latitude, position.longitude], map.getZoom(), {
+        duration: 0.8,
+      });
     }
   }, [map, position.latitude, position.longitude]);
   useMapEvents({
@@ -168,34 +142,20 @@ function MapPosition({
   return null;
 }
 function LocationComponent() {
-  const savedLocation = useOnboardingStore(
-    (state) => state.location,
-  );
-  const setLocation = useOnboardingStore(
-    (state) => state.setLocation,
-  );
-  const [position, setPosition] =
-    useState<LocationCoordinates>(() => ({
-      latitude:
-        savedLocation?.latitude ??
-        INITIAL_POSITION.latitude,
-      longitude:
-        savedLocation?.longitude ??
-        INITIAL_POSITION.longitude,
-    }));
+  const savedLocation = useOnboardingStore((state) => state.location);
+  const setLocation = useOnboardingStore((state) => state.setLocation);
+  const [position, setPosition] = useState<LocationCoordinates>(() => ({
+    latitude: savedLocation?.latitude ?? INITIAL_POSITION.latitude,
+    longitude: savedLocation?.longitude ?? INITIAL_POSITION.longitude,
+  }));
   const [address, setAddress] = useState(
     savedLocation?.address ?? "Addis Ababa, Ethiopia",
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [suggestions, setSuggestions] = useState<
-    PhotonFeature[]
-  >([]);
+  const [suggestions, setSuggestions] = useState<PhotonFeature[]>([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [isResolvingAddress, setIsResolvingAddress] =
-    useState(false);
-  const [searchError, setSearchError] = useState<string | null>(
-    null,
-  );
+  const [isResolvingAddress, setIsResolvingAddress] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
   useEffect(() => {
     if (savedLocation) {
       return;
@@ -217,20 +177,14 @@ function LocationComponent() {
   const handlePositionChange = useCallback(
     (newPosition: LocationCoordinates) => {
       const hasMoved =
-        Math.abs(position.latitude - newPosition.latitude) >
-          0.000001 ||
-        Math.abs(position.longitude - newPosition.longitude) >
-          0.000001;
+        Math.abs(position.latitude - newPosition.latitude) > 0.000001 ||
+        Math.abs(position.longitude - newPosition.longitude) > 0.000001;
       if (!hasMoved) {
         return;
       }
       setPosition(newPosition);
     },
-    [
-      position.latitude,
-      position.longitude,
-      setLocation,
-    ],
+    [position.latitude, position.longitude, setLocation],
   );
   useEffect(() => {
     const query = searchQuery.trim();
@@ -261,21 +215,14 @@ function LocationComponent() {
         const result: unknown = await response.json();
         const parsed = photonResponseSchema.safeParse(result);
         if (!parsed.success) {
-          throw new Error(
-            "Invalid location search response.",
-          );
+          throw new Error("Invalid location search response.");
         }
         setSuggestions(parsed.data.features);
       } catch (error: unknown) {
-        if (
-          error instanceof Error &&
-          error.name === "AbortError"
-        ) {
+        if (error instanceof Error && error.name === "AbortError") {
           return;
         }
-        setSearchError(
-          "Unable to search locations. Try again.",
-        );
+        setSearchError("Unable to search locations. Try again.");
         setSuggestions([]);
       } finally {
         if (!controller.signal.aborted) {
@@ -312,9 +259,7 @@ function LocationComponent() {
         const result: unknown = await response.json();
         const parsed = photonResponseSchema.safeParse(result);
         if (!parsed.success) {
-          throw new Error(
-            "Invalid reverse geocoding response.",
-          );
+          throw new Error("Invalid reverse geocoding response.");
         }
         const feature = parsed.data.features[0];
         if (!feature) {
@@ -322,10 +267,7 @@ function LocationComponent() {
           return;
         }
         const resolvedAddress = formatAddress(feature);
-        const propertyLocation = createPropertyLocation(
-          feature,
-          position,
-        );
+        const propertyLocation = createPropertyLocation(feature, position);
         setAddress(resolvedAddress);
         if (!propertyLocation) {
           setLocation(null);
@@ -338,16 +280,11 @@ function LocationComponent() {
         // Save the resolved location into Zustand.
         setLocation(propertyLocation);
       } catch (error: unknown) {
-        if (
-          error instanceof Error &&
-          error.name === "AbortError"
-        ) {
+        if (error instanceof Error && error.name === "AbortError") {
           return;
         }
         setLocation(null);
-        setSearchError(
-          "Unable to resolve this location. Try again.",
-        );
+        setSearchError("Unable to resolve this location. Try again.");
       } finally {
         if (!controller.signal.aborted) {
           setIsResolvingAddress(false);
@@ -358,26 +295,18 @@ function LocationComponent() {
       window.clearTimeout(timeoutId);
       controller.abort();
     };
-  }, [
-    position.latitude,
-    position.longitude,
-    setLocation,
-  ]);
+  }, [position.latitude, position.longitude, setLocation]);
   // ==========================================
   // SELECT SEARCH RESULT
   // ==========================================
   function handleLocationSelect(feature: PhotonFeature) {
-    const [longitude, latitude] =
-      feature.geometry.coordinates;
+    const [longitude, latitude] = feature.geometry.coordinates;
     const selectedPosition = {
       latitude,
       longitude,
     };
     const selectedAddress = formatAddress(feature);
-    const propertyLocation = createPropertyLocation(
-      feature,
-      selectedPosition,
-    );
+    const propertyLocation = createPropertyLocation(feature, selectedPosition);
     setPosition(selectedPosition);
     setAddress(selectedAddress);
     setLocation(propertyLocation);
@@ -407,16 +336,13 @@ function LocationComponent() {
             Is the pin in the right spot?
           </h1>
           <p className="text-[16px] leading-[24px] text-[#6c6c6c] dark:text-[#A1A1AA] md:text-[18px]">
-            Your address is only shared with guests after they've
-            made a reservation.
+            Your address is only shared with guests after they've made a
+            reservation.
           </p>
         </header>
         <div className="relative min-h-0 max-h-[60vh] flex-1 overflow-hidden rounded-2xl">
           <MapContainer
-            center={[
-              position.latitude,
-              position.longitude,
-            ]}
+            center={[position.latitude, position.longitude]}
             zoom={DEFAULT_ZOOM}
             minZoom={MIN_ZOOM}
             maxZoom={MAX_ZOOM}
@@ -434,29 +360,18 @@ function LocationComponent() {
             />
             <MapControls />
           </MapContainer>
-          {/* FIXED CENTER PIN */}
           <div className="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center">
             <div className="flex size-[60px] items-center justify-center rounded-full bg-[#222222] text-white shadow-lg">
-              <Home
-                size={24}
-                fill="currentColor"
-                strokeWidth={2}
-              />
+              <Home size={24} fill="currentColor" strokeWidth={2} />
             </div>
           </div>
-          {/* ADDRESS SEARCH */}
           <div className="absolute top-4 right-4 left-4 z-[1000] md:right-5 md:left-5">
             <div className="flex h-[68px] items-center gap-4 rounded-full bg-white px-6 shadow-sm">
-              <MapPin
-                size={23}
-                className="shrink-0 text-[#222222]"
-              />
+              <MapPin size={23} className="shrink-0 text-[#222222]" />
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(event) =>
-                  setSearchQuery(event.target.value)
-                }
+                onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder={address || "Search for your address"}
                 aria-label="Search property address"
                 className="w-full bg-transparent text-[16px] text-[#222222] outline-none placeholder:text-[#222222] md:text-[20px]"
@@ -467,31 +382,20 @@ function LocationComponent() {
                   className="animate-spin text-[#717171]"
                 />
               ) : (
-                <Search
-                  size={21}
-                  className="text-[#717171]"
-                />
+                <Search size={21} className="text-[#717171]" />
               )}
             </div>
-            {/* SEARCH RESULTS */}
             {suggestions.length > 0 && (
               <div className="mt-2 overflow-hidden rounded-2xl bg-white shadow-lg">
                 {suggestions.map((feature, index) => (
                   <button
                     key={`${feature.geometry.coordinates.join(",")}-${index}`}
                     type="button"
-                    onClick={() =>
-                      handleLocationSelect(feature)
-                    }
+                    onClick={() => handleLocationSelect(feature)}
                     className="flex w-full items-center gap-4 border-b border-[#EEEEEE] px-5 py-4 text-left text-[#222222] last:border-0 hover:bg-[#F7F7F7]"
                   >
-                    <MapPin
-                      size={20}
-                      className="shrink-0 text-[#717171]"
-                    />
-                    <span className="text-sm">
-                      {formatAddress(feature)}
-                    </span>
+                    <MapPin size={20} className="shrink-0 text-[#717171]" />
+                    <span className="text-sm">{formatAddress(feature)}</span>
                   </button>
                 ))}
               </div>
@@ -505,21 +409,15 @@ function LocationComponent() {
               </p>
             )}
           </div>
-          {/* MAP INSTRUCTIONS */}
           <div className="pointer-events-none absolute top-1/2 left-1/2 z-[600] -translate-x-1/2 translate-y-12">
             <p className="whitespace-nowrap rounded-full bg-[#222222] px-5 py-3 text-sm font-semibold text-white shadow-md">
               Drag the map to reposition the pin
             </p>
           </div>
-          {/* SELECTED LOCATION */}
           <div className="absolute right-4 bottom-5 z-[600] max-w-[75%] rounded-xl bg-white px-4 py-3 shadow-md md:right-5">
-            <p className="text-xs text-[#717171]">
-              Selected location
-            </p>
+            <p className="text-xs text-[#717171]">Selected location</p>
             <p className="mt-1 truncate text-sm font-medium text-[#222222]">
-              {isResolvingAddress
-                ? "Finding address..."
-                : address}
+              {isResolvingAddress ? "Finding address..." : address}
             </p>
           </div>
         </div>

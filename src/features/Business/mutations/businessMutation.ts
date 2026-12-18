@@ -55,7 +55,7 @@ type BusinessMutationContext = Readonly<{
 function buildOptimisticBusinessDocument(
   existing: BusinessDocument,
   draftPayload: BusinessDraftValues,
-  nextStatus?: BusinessDocument["status"]
+  nextStatus?: BusinessDocument["status"],
 ): BusinessDocument {
   return {
     ...existing,
@@ -67,14 +67,12 @@ function buildOptimisticBusinessDocument(
   };
 }
 export function useBusinessMutations(
-  ownerId: string | null = null
+  ownerId: string | null = null,
 ): BusinessMutations {
   const queryClient = useQueryClient();
   const normalizedOwnerId = ownerId?.trim() || null;
   const detailsQueryKey: QueryKey | null =
-    normalizedOwnerId !== null
-      ? businessKeys.details(normalizedOwnerId)
-      : null;
+    normalizedOwnerId !== null ? businessKeys.details(normalizedOwnerId) : null;
   const invalidateBusinessScope = async (): Promise<void> => {
     const scopeKey =
       normalizedOwnerId !== null
@@ -86,7 +84,7 @@ export function useBusinessMutations(
   };
   const prepareOptimisticDraftPatch = async (
     payload: BusinessDraftValues,
-    nextStatus?: BusinessDocument["status"]
+    nextStatus?: BusinessDocument["status"],
   ): Promise<BusinessMutationContext> => {
     if (!detailsQueryKey) {
       return {
@@ -95,12 +93,13 @@ export function useBusinessMutations(
       };
     }
     await queryClient.cancelQueries({ queryKey: detailsQueryKey });
-    const previousBusiness =
-      queryClient.getQueryData<BusinessDocument | null>(detailsQueryKey);
+    const previousBusiness = queryClient.getQueryData<BusinessDocument | null>(
+      detailsQueryKey,
+    );
     if (previousBusiness) {
       queryClient.setQueryData<BusinessDocument | null>(
         detailsQueryKey,
-        buildOptimisticBusinessDocument(previousBusiness, payload, nextStatus)
+        buildOptimisticBusinessDocument(previousBusiness, payload, nextStatus),
       );
     }
     return {
@@ -108,33 +107,34 @@ export function useBusinessMutations(
       previousBusiness,
     };
   };
-  const prepareOptimisticDelete = async (): Promise<BusinessMutationContext> => {
-    if (!detailsQueryKey) {
+  const prepareOptimisticDelete =
+    async (): Promise<BusinessMutationContext> => {
+      if (!detailsQueryKey) {
+        return {
+          detailsQueryKey: null,
+          previousBusiness: undefined,
+        };
+      }
+      await queryClient.cancelQueries({ queryKey: detailsQueryKey });
+      const previousBusiness =
+        queryClient.getQueryData<BusinessDocument | null>(detailsQueryKey);
+      queryClient.setQueryData<BusinessDocument | null>(detailsQueryKey, null);
       return {
-        detailsQueryKey: null,
-        previousBusiness: undefined,
+        detailsQueryKey,
+        previousBusiness,
       };
-    }
-    await queryClient.cancelQueries({ queryKey: detailsQueryKey });
-    const previousBusiness =
-      queryClient.getQueryData<BusinessDocument | null>(detailsQueryKey);
-    queryClient.setQueryData<BusinessDocument | null>(detailsQueryKey, null);
-    return {
-      detailsQueryKey,
-      previousBusiness,
     };
-  };
   const rollbackOptimisticChange = (
     _error: BusinessApiError,
     _variables: unknown,
-    context: BusinessMutationContext | undefined
+    context: BusinessMutationContext | undefined,
   ): void => {
     if (!context?.detailsQueryKey || context.previousBusiness === undefined) {
       return;
     }
     queryClient.setQueryData<BusinessDocument | null>(
       context.detailsQueryKey,
-      context.previousBusiness
+      context.previousBusiness,
     );
   };
   const createMutation = useMutation<

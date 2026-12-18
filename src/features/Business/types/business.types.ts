@@ -7,32 +7,36 @@ export const LEGAL_STRUCTURES = [
   "private_limited_company",
 ] as const;
 export type LegalStructure = (typeof LEGAL_STRUCTURES)[number];
-export const BUSINESS_STATUS_VALUES = ["draft", "complete", "pending_verification"] as const;
+export const BUSINESS_STATUS_VALUES = [
+  "draft",
+  "complete",
+  "pending_verification",
+] as const;
 export type BusinessStatus = (typeof BUSINESS_STATUS_VALUES)[number];
 export interface BusinessAddress {
-    country: string;
-    city: string;
-    subCity: string;
-    streetAddress: string;
+  country: string;
+  city: string;
+  subCity: string;
+  streetAddress: string;
 }
 export interface BusinessContact {
-    email: string;
-    phone: string;
+  email: string;
+  phone: string;
 }
 export interface BusinessLegalDetails {
-    legalStructure: LegalStructure | null;
-    registeredName: string | null;
-    registrationNumber: string | null;
+  legalStructure: LegalStructure | null;
+  registeredName: string | null;
+  registrationNumber: string | null;
 }
 export interface Business {
-    ownerId: string;
-    businessType: BusinessType;
-    businessName: string;
-    description: string;
-    contact: BusinessContact;
-    address: BusinessAddress;
-    legal: BusinessLegalDetails;
-    status: BusinessStatus;
-    createdAt: Timestamp;
-    updatedAt: Timestamp;
+  ownerId: string;
+  businessType: BusinessType;
+  businessName: string;
+  description: string;
+  contact: BusinessContact;
+  address: BusinessAddress;
+  legal: BusinessLegalDetails;
+  status: BusinessStatus;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
 }

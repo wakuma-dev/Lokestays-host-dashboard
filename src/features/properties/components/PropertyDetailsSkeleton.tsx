@@ -2,10 +2,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function PropertyDetailsSkeleton() {
   return (
     <div className="w-full p-4 md:px-6 flex flex-col space-y-6 md:space-y-8">
-      { }
+      {}
       <header className="w-full flex flex-col gap-4">
         <div className="flex items-start gap-3">
-          <Skeleton className="h-9 w-36" /> 
+          <Skeleton className="h-9 w-36" />
           <div className="flex flex-col items-start space-y-2">
             <Skeleton className="h-6 w-36" />
             <Skeleton className="h-5 w-64 max-w-full" />
@@ -13,7 +13,7 @@ export default function PropertyDetailsSkeleton() {
         </div>
         <Skeleton className="h-px w-full" />
       </header>
-      { }
+      {}
       <section className="w-full flex flex-col space-y-4 md:space-y-6">
         <Skeleton className="h-5 w-32" />
         <div className="w-full grid grid-cols-2 gap-2.5 md:gap-4 md:grid-cols-5">
@@ -25,7 +25,7 @@ export default function PropertyDetailsSkeleton() {
           ))}
         </div>
       </section>
-      { }
+      {}
       <section className="w-full flex flex-col space-y-4 md:space-y-6">
         <Skeleton className="h-5 w-36" />
         <div className="w-full grid grid-cols-3 gap-2.5 lg:gap-4 lg:grid-cols-6">
@@ -37,7 +37,7 @@ export default function PropertyDetailsSkeleton() {
           ))}
         </div>
       </section>
-      { }
+      {}
       <section className="w-full flex flex-col space-y-4 md:space-y-6">
         <Skeleton className="h-5 w-40" />
         <div className="w-full grid grid-cols-2 gap-2.5 lg:gap-4 md:grid-cols-4">
@@ -52,7 +52,7 @@ export default function PropertyDetailsSkeleton() {
           ))}
         </div>
       </section>
-      { }
+      {}
       <section className="w-full flex flex-col space-y-4 md:space-y-6">
         <div className="flex items-center gap-2">
           <Skeleton className="size-5 rounded-md" />
@@ -67,17 +67,14 @@ export default function PropertyDetailsSkeleton() {
           ))}
         </div>
       </section>
-      { }
+      {}
       <section className="w-full flex flex-col space-y-4 md:space-y-6">
         <Skeleton className="h-5 w-24" />
         <div className="space-y-3">
           <Skeleton className="h-4 w-36" />
           <div className="flex flex-wrap gap-2">
             {Array.from({ length: 6 }).map((_, index) => (
-              <Skeleton
-                key={index}
-                className="h-8 w-20 rounded-md"
-              />
+              <Skeleton key={index} className="h-8 w-20 rounded-md" />
             ))}
           </div>
         </div>
@@ -85,15 +82,12 @@ export default function PropertyDetailsSkeleton() {
           <Skeleton className="h-4 w-28" />
           <div className="flex flex-wrap gap-2">
             {Array.from({ length: 5 }).map((_, index) => (
-              <Skeleton
-                key={index}
-                className="h-8 w-20 rounded-md"
-              />
+              <Skeleton key={index} className="h-8 w-20 rounded-md" />
             ))}
           </div>
         </div>
       </section>
-      { }
+      {}
       <section className="w-full flex flex-col space-y-4 md:space-y-6">
         <div className="flex items-center gap-2">
           <Skeleton className="size-5 rounded-md" />

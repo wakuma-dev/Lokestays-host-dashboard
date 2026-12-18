@@ -16,7 +16,7 @@ export type BusinessCompletionResult =
 const DRAFT_COMPLETION_OWNER_ID_SENTINEL = "__draft_completion_check__";
 function evaluateBusinessDraftCompletion(
   draft: BusinessDraftValues,
-  ownerId: string
+  ownerId: string,
 ): BusinessCompletionResult {
   const normalizedOwnerId = ownerId.trim();
   const candidatePayload: unknown = {
@@ -38,12 +38,15 @@ function evaluateBusinessDraftCompletion(
 }
 export function validateBusinessCompletionWithOwner(
   draft: BusinessDraftValues,
-  ownerId: string
+  ownerId: string,
 ): BusinessCompletionResult {
   return evaluateBusinessDraftCompletion(draft, ownerId);
 }
 export function validateBusinessCompletion(
-  draft: BusinessDraftValues
+  draft: BusinessDraftValues,
 ): BusinessCompletionResult {
-  return evaluateBusinessDraftCompletion(draft, DRAFT_COMPLETION_OWNER_ID_SENTINEL);
+  return evaluateBusinessDraftCompletion(
+    draft,
+    DRAFT_COMPLETION_OWNER_ID_SENTINEL,
+  );
 }

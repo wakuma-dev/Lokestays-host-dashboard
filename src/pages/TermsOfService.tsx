@@ -1,7 +1,3 @@
-export default function TermsOfService(){
-    return(
-        <main>
-            service
-        </main>
-    )
+export default function TermsOfService() {
+  return <main>service</main>;
 }

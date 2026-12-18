@@ -1,7 +1,7 @@
-import { createLazyFileRoute } from '@tanstack/react-router'
-export const Route = createLazyFileRoute('/_main/finance/payouts')({
+import { createLazyFileRoute } from "@tanstack/react-router";
+export const Route = createLazyFileRoute("/_main/finance/payouts")({
   component: RouteComponent,
-})
+});
 function RouteComponent() {
-  return <div>Hello "/_main/finance/payouts"!</div>
+  return <div>Hello "/_main/finance/payouts"!</div>;
 }

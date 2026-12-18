@@ -11,9 +11,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar />
-        <main className="min-w-0 flex-1">
-          {children ?? <Outlet />}
-        </main>
+        <main className="min-w-0 flex-1">{children ?? <Outlet />}</main>
       </div>
     </div>
   );

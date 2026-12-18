@@ -4,7 +4,9 @@ import {
   type PrivacyType,
   type PrivacyTypeOption,
 } from "../types/privacy.types";
-export const PRIVACY_TYPE_MAP: Readonly<Record<PrivacyType, PrivacyTypeOption>> = {
+export const PRIVACY_TYPE_MAP: Readonly<
+  Record<PrivacyType, PrivacyTypeOption>
+> = {
   entire_place: {
     value: "entire_place",
     icon: Home,
@@ -15,7 +17,8 @@ export const PRIVACY_TYPE_MAP: Readonly<Record<PrivacyType, PrivacyTypeOption>> 
     value: "private_room",
     icon: DoorOpen,
     label: "A room",
-    description: "Guests have their own room in a home, plus access to shared spaces.",
+    description:
+      "Guests have their own room in a home, plus access to shared spaces.",
   },
   shared_room: {
     value: "shared_room",

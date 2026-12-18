@@ -46,7 +46,7 @@ export default function BusinessTypeSelector({
         onChange(nextValue);
       }
     },
-    [isDisabled, onChange, value]
+    [isDisabled, onChange, value],
   );
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
@@ -67,11 +67,11 @@ export default function BusinessTypeSelector({
         handleSelectOption(nextOption.value, nextIndex);
       }
     },
-    [handleSelectOption, isDisabled]
+    [handleSelectOption, isDisabled],
   );
-  const isValidBusinessType = (BUSINESS_TYPE_VALUES as readonly string[]).includes(
-    value
-  );
+  const isValidBusinessType = (
+    BUSINESS_TYPE_VALUES as readonly string[]
+  ).includes(value);
   const activeValue: BusinessType = isValidBusinessType ? value : "individual";
   return (
     <fieldset
@@ -106,7 +106,7 @@ export default function BusinessTypeSelector({
                 "disabled:pointer-events-none disabled:opacity-50",
                 isSelected
                   ? "border-primary bg-primary/5"
-                  : "border-border hover:border-primary/50"
+                  : "border-border hover:border-primary/50",
               )}
             >
               <div
@@ -114,13 +114,15 @@ export default function BusinessTypeSelector({
                   "flex size-10 shrink-0 items-center justify-center rounded-lg",
                   isSelected
                     ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground"
+                    : "bg-muted text-muted-foreground",
                 )}
               >
                 <OptionIcon className="size-5" aria-hidden="true" />
               </div>
               <div className="min-w-0 -space-y-1">
-                <p className="text-[18px] leading-[26px] text-[#111111] dark:text-[#ffffff] font-medium">{option.label}</p>
+                <p className="text-[18px] leading-[26px] text-[#111111] dark:text-[#ffffff] font-medium">
+                  {option.label}
+                </p>
                 <p className="text-[14px] leading-[20px] font-normal dark:text-[#cec8b2] text-[#3e3529]">
                   {option.description}
                 </p>

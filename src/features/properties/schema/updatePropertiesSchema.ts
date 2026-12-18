@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from "zod";
 export const updatePropertySchema = z.object({
   structure: z.string().min(1, "Structure is required"),
   privacyType: z.string().min(1, "Privacy type is required"),

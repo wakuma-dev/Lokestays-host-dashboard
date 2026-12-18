@@ -1,14 +1,15 @@
-import { type DocumentData, 
-         Timestamp,
-         QueryDocumentSnapshot
- } from "firebase/firestore";
+import {
+  type DocumentData,
+  Timestamp,
+  QueryDocumentSnapshot,
+} from "firebase/firestore";
 import type { PaymentProvider } from "@/features/onboarding/types/payment.types";
 export interface GetAllProperties {
-    pageSize: number;
-    lastDocument: QueryDocumentSnapshot<DocumentData> | null
+  pageSize: number;
+  lastDocument: QueryDocumentSnapshot<DocumentData> | null;
 }
 export const PROPERTIES_STATUS = [
-   "draft",
+  "draft",
   "pending",
   "approved",
   "rejected",

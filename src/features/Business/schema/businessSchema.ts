@@ -1,5 +1,8 @@
 import { z } from "zod";
-import {BUSINESS_TYPE_VALUES, LEGAL_STRUCTURES} from "../types/business.types";
+import {
+  BUSINESS_TYPE_VALUES,
+  LEGAL_STRUCTURES,
+} from "../types/business.types";
 export const businessNameSchema = z
   .string()
   .trim()
@@ -19,9 +22,7 @@ export const emailSchema = z
 export const phoneSchema = z
   .string()
   .trim()
-  .regex(
-    /^\+[1-9]\d{6,14}$/,
-    "Enter a valid international phone number.")
+  .regex(/^\+[1-9]\d{6,14}$/, "Enter a valid international phone number.")
   .min(7, "Enter a valid phone number.")
   .max(20, "Phone number is too long.");
 const nullableTrimmedFieldSchema = z
@@ -73,14 +74,19 @@ export const businessSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["legal", "legalStructure"],
-          message: "Individual businesses cannot set a legal business structure.",
+          message:
+            "Individual businesses cannot set a legal business structure.",
         });
       }
-      if (data.legal.registeredName !== null && data.legal.registeredName.length > 0) {
+      if (
+        data.legal.registeredName !== null &&
+        data.legal.registeredName.length > 0
+      ) {
         ctx.addIssue({
           code: "custom",
           path: ["legal", "registeredName"],
-          message: "Individual businesses cannot set a registered business name.",
+          message:
+            "Individual businesses cannot set a registered business name.",
         });
       }
       if (
@@ -102,7 +108,10 @@ export const businessSchema = z
           message: "Select a legal business structure.",
         });
       }
-      if (!data.legal.registeredName || data.legal.registeredName.length === 0) {
+      if (
+        !data.legal.registeredName ||
+        data.legal.registeredName.length === 0
+      ) {
         ctx.addIssue({
           code: "custom",
           path: ["legal", "registeredName"],

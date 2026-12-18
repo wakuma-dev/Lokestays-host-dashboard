@@ -1,20 +1,17 @@
-import { Skeleton } from "@/components/ui/skeleton"
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 export default function AreaChartSkeleton() {
   return (
     <Card className="flex flex-col bg-[#FFFFFF] text-[#000000] dark:bg-[#171717] dark:text-[#fafafa]">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Property Growth</CardTitle>
-        <CardDescription>Monthly property registrations</CardDescription>
+        <Skeleton className="w-56 h-6" />
+        <Skeleton className="w-72 h-5" />
       </CardHeader>
-
       <CardContent className="flex-1 pb-0">
         <div className="mx-auto flex h-[250px] w-full flex-col justify-end gap-4">
           <div className="flex h-full items-end justify-between gap-3 px-4">
@@ -33,7 +30,6 @@ export default function AreaChartSkeleton() {
           </div>
         </div>
       </CardContent>
-
       <CardFooter className="bg-[#FFFFFF] text-[#000000] dark:bg-[#171717] dark:text-[#fafafa]">
         <div className="flex items-center gap-2">
           <Skeleton className="h-4 w-28" />
@@ -41,5 +37,5 @@ export default function AreaChartSkeleton() {
         </div>
       </CardFooter>
     </Card>
-  )
+  );
 }

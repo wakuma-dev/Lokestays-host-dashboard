@@ -38,12 +38,7 @@ export const updatePropertyDraftSchema = z
     paymentAccount: z.string().trim().min(1).nullable().optional(),
   })
   .strict()
-  .refine(
-    (data) => Object.keys(data).length > 0,
-    {
-      message: "At least one property field must be provided.",
-    },
-  );
-export type UpdatePropertyDraft = z.infer<
-  typeof updatePropertyDraftSchema
->;
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one property field must be provided.",
+  });
+export type UpdatePropertyDraft = z.infer<typeof updatePropertyDraftSchema>;

@@ -13,8 +13,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Properties } from "../types/properties.types";
 import type { UpdatePropertyParams } from "../types/UpdatePropery.types";
-import { useUpdatePropertyMutation } from "@/features/properties"
-import { updatePropertySchema, type UpdatePropertyFormValues } from "../schema/updatePropertiesSchema";
+import { useUpdatePropertyMutation } from "@/features/properties";
+import {
+  updatePropertySchema,
+  type UpdatePropertyFormValues,
+} from "../schema/updatePropertiesSchema";
 interface PropertiesUpdateProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -50,7 +53,10 @@ export default function PropertiesUpdate({
         add({ title: "Property updated successfully." });
         onOpenChange(false);
       } catch {
-        add({ title: "Failed to update property. Please try again.", type: "error" });
+        add({
+          title: "Failed to update property. Please try again.",
+          type: "error",
+        });
       }
     },
   });
@@ -84,7 +90,7 @@ export default function PropertiesUpdate({
           }}
           className="space-y-5"
         >
-          { }
+          {}
           <form.Field name="pricePerNight">
             {(field) => (
               <div className="space-y-2">
@@ -107,7 +113,7 @@ export default function PropertiesUpdate({
               </div>
             )}
           </form.Field>
-          { }
+          {}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <form.Field name="bedrooms">
               {(field) => (
@@ -178,7 +184,7 @@ export default function PropertiesUpdate({
               )}
             </form.Field>
           </div>
-          { }
+          {}
           <form.Field name="structure">
             {(field) => (
               <div className="space-y-2">
@@ -187,15 +193,13 @@ export default function PropertiesUpdate({
                   id={field.name}
                   value={field.state.value}
                   onBlur={field.handleBlur}
-                  onChange={(event) =>
-                    field.handleChange(event.target.value)
-                  }
+                  onChange={(event) => field.handleChange(event.target.value)}
                   placeholder="Apartment, house, villa..."
                 />
               </div>
             )}
           </form.Field>
-          { }
+          {}
           <form.Field name="privacyType">
             {(field) => (
               <div className="space-y-2">
@@ -204,15 +208,13 @@ export default function PropertiesUpdate({
                   id={field.name}
                   value={field.state.value}
                   onBlur={field.handleBlur}
-                  onChange={(event) =>
-                    field.handleChange(event.target.value)
-                  }
+                  onChange={(event) => field.handleChange(event.target.value)}
                   placeholder="Entire place, private room..."
                 />
               </div>
             )}
           </form.Field>
-          { }
+          {}
           <div className="flex justify-end gap-3 border-t pt-4">
             <Button
               type="button"
@@ -223,23 +225,16 @@ export default function PropertiesUpdate({
               Cancel
             </Button>
             <form.Subscribe
-              selector={(state) => [
-                state.canSubmit,
-                state.isSubmitting,
-              ]}
+              selector={(state) => [state.canSubmit, state.isSubmitting]}
             >
               {([canSubmit, isSubmitting]) => (
                 <Button
                   type="submit"
                   disabled={
-                    !canSubmit ||
-                    isSubmitting ||
-                    updateMutation.isPending
+                    !canSubmit || isSubmitting || updateMutation.isPending
                   }
                 >
-                  {updateMutation.isPending
-                    ? "Updating..."
-                    : "Save changes"}
+                  {updateMutation.isPending ? "Updating..." : "Save changes"}
                 </Button>
               )}
             </form.Subscribe>

@@ -1,8 +1,5 @@
 import { type ReactElement, memo, useState } from "react";
-import {
-  useNavigate,
-  useRouterState,
-} from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { FirebaseError } from "firebase/app";
 import { onboardingSteps } from "@/features/onboarding";
 import { Button } from "@/components/ui/button";
@@ -27,12 +24,8 @@ function OnboardingNavigationComponent({
 }: OnboardingNavigationProps): ReactElement {
   const navigate = useNavigate();
   const { add } = useToast();
-  const paymentProvider = useOnboardingStore(
-    (state) => state.paymentProvider,
-  );
-  const paymentAccount = useOnboardingStore(
-    (state) => state.paymentAccount,
-  );
+  const paymentProvider = useOnboardingStore((state) => state.paymentProvider);
+  const paymentAccount = useOnboardingStore((state) => state.paymentAccount);
   const [isInitializing, setIsInitializing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const pathname = useRouterState({
@@ -48,8 +41,7 @@ function OnboardingNavigationComponent({
   const isLastStep = safeIndex === onboardingSteps.length - 1;
   const paymentDetailsReady =
     paymentProvider !== null && paymentAccount.trim().length > 0;
-  const isBusy =
-    externalSubmitting || isInitializing || isSubmitting;
+  const isBusy = externalSubmitting || isInitializing || isSubmitting;
   const ensurePropertyDraft = async (): Promise<string> => {
     setIsInitializing(true);
     try {
@@ -108,14 +100,13 @@ function OnboardingNavigationComponent({
           "Please select a valid property location before submitting.",
         );
       }
-      const location =
-        {
-          latitude: propertyLocation.latitude,
-          longitude: propertyLocation.longitude,
-          address: propertyLocation.address,
-          city: propertyLocation.city,
-          neighborhood: propertyLocation.neighborhood,
-        };
+      const location = {
+        latitude: propertyLocation.latitude,
+        longitude: propertyLocation.longitude,
+        address: propertyLocation.address,
+        city: propertyLocation.city,
+        neighborhood: propertyLocation.neighborhood,
+      };
       await updatePropertyDraft(currentDraftId, {
         structure: state.structure,
         privacyType: state.privacyType,
@@ -208,11 +199,7 @@ function OnboardingNavigationComponent({
       )}
       <Button
         type="button"
-        disabled={
-          !isValid ||
-          (isLastStep && !paymentDetailsReady) ||
-          isBusy
-        }
+        disabled={!isValid || (isLastStep && !paymentDetailsReady) || isBusy}
         onClick={() => {
           void handleContinue();
         }}
@@ -230,7 +217,5 @@ function OnboardingNavigationComponent({
     </div>
   );
 }
-export const OnboardingNavigation = memo(
-  OnboardingNavigationComponent,
-);
+export const OnboardingNavigation = memo(OnboardingNavigationComponent);
 export default OnboardingNavigation;

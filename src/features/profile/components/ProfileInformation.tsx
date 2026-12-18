@@ -5,12 +5,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { profileSchema } from "../schema/profileSchema";
 import { Separator } from "@/components/ui/separator";
 import { useUpdateProfileMutation } from "../mutations/profileMutations";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 const legalNameSchema = z.object({
@@ -101,7 +96,8 @@ function LegalNameForm({
       if (!parsedResult.success) {
         return;
       }
-      const formattedName = `${parsedResult.data.firstName} ${parsedResult.data.lastName}`.trim();
+      const formattedName =
+        `${parsedResult.data.firstName} ${parsedResult.data.lastName}`.trim();
       await onSave(formattedName);
     },
   });
@@ -139,7 +135,9 @@ function LegalNameForm({
                 {field.state.meta.errors.length > 0 && (
                   <p className="text-sm text-destructive">
                     {field.state.meta.errors
-                      .map((err) => (typeof err === "string" ? err : err?.message ?? ""))
+                      .map((err) =>
+                        typeof err === "string" ? err : (err?.message ?? ""),
+                      )
                       .filter(Boolean)
                       .join(", ")}
                   </p>
@@ -166,7 +164,9 @@ function LegalNameForm({
                 {field.state.meta.errors.length > 0 && (
                   <p className="text-sm text-destructive">
                     {field.state.meta.errors
-                      .map((err) => (typeof err === "string" ? err : err?.message ?? ""))
+                      .map((err) =>
+                        typeof err === "string" ? err : (err?.message ?? ""),
+                      )
                       .filter(Boolean)
                       .join(", ")}
                   </p>
@@ -265,7 +265,9 @@ function EmailForm({
             {field.state.meta.errors.length > 0 && (
               <p className="text-sm text-destructive">
                 {field.state.meta.errors
-                  .map((err) => (typeof err === "string" ? err : err?.message ?? ""))
+                  .map((err) =>
+                    typeof err === "string" ? err : (err?.message ?? ""),
+                  )
                   .filter(Boolean)
                   .join(", ")}
               </p>
@@ -310,7 +312,9 @@ export default function ProfileInformation({
   const [editingField, setEditingField] = useState<EditableField>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const updateProfileMutation = useUpdateProfileMutation(uid);
-  const handlePersistProfile = async (payload: ProfileUpdatePayload): Promise<void> => {
+  const handlePersistProfile = async (
+    payload: ProfileUpdatePayload,
+  ): Promise<void> => {
     setSubmissionError(null);
     try {
       await updateProfileMutation.mutateAsync(payload);

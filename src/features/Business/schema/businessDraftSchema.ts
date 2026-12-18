@@ -1,12 +1,11 @@
 import { z } from "zod";
-import {BUSINESS_TYPE_VALUES, LEGAL_STRUCTURES} from "../types/business.types";
 import {
-  businessNameSchema,
-  emailSchema,
-  phoneSchema,
-} from "./businessSchema";
+  BUSINESS_TYPE_VALUES,
+  LEGAL_STRUCTURES,
+} from "../types/business.types";
+import { businessNameSchema, emailSchema, phoneSchema } from "./businessSchema";
 const optionalDraftField = <TSchema extends z.ZodType<string>>(
-  schema: TSchema
+  schema: TSchema,
 ) => z.union([z.literal(""), schema]);
 const draftAddressSchema = z
   .object({

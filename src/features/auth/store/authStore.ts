@@ -50,7 +50,9 @@ export const useAuthStore = create<AuthStore>()(
           await signupService(data);
         } catch (error: unknown) {
           const errorMessage =
-            error instanceof Error ? error.message : "Failed to create an account";
+            error instanceof Error
+              ? error.message
+              : "Failed to create an account";
           set({ error: errorMessage });
           throw error;
         } finally {
@@ -72,6 +74,6 @@ export const useAuthStore = create<AuthStore>()(
         }
       },
     }),
-    { name: "auth-store" }
-  )
+    { name: "auth-store" },
+  ),
 );

@@ -4,7 +4,7 @@ interface DetailItemProps {
   label: string;
   value: string | number | null | undefined;
 }
-function DetailItem({label, value}: DetailItemProps) {
+function DetailItem({ label, value }: DetailItemProps) {
   return (
     <div className="flex flex-col space-y-0.5">
       <span className="text-[16px] font-medium leading-[22px] tracking-tight text-[#953800] dark:text-[#ffa657]">
@@ -16,13 +16,11 @@ function DetailItem({label, value}: DetailItemProps) {
     </div>
   );
 }
-
 export default function PropertyPayment({ property }: PropertyDetailsParams) {
   const provider = property.paymentProvider
     ? property.paymentProvider.charAt(0).toUpperCase() +
       property.paymentProvider.slice(1)
     : "—";
-
   return (
     <section className="flex w-full flex-col space-y-2.5">
       <div className="flex items-center gap-2">
@@ -31,7 +29,6 @@ export default function PropertyPayment({ property }: PropertyDetailsParams) {
           Payment Information
         </span>
       </div>
-
       <div className="grid w-full grid-cols-2 gap-2.5 rounded-lg border px-2 py-4 shadow-sm md:grid-cols-4 lg:gap-4 dark:border-[#CDC6B9] dark:bg-[#0C1016]">
         <DetailItem label="Payment provider" value={provider} />
         <DetailItem label="Payment account" value={property.paymentAccount} />

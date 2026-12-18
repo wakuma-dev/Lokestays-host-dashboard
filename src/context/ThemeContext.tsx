@@ -1,16 +1,20 @@
-import { createContext, 
-         useEffect, 
-         useState, 
-         useCallback, 
-         type ReactNode,
-         useMemo } from "react";
+import {
+  createContext,
+  useEffect,
+  useState,
+  useCallback,
+  type ReactNode,
+  useMemo,
+} from "react";
 type Theme = "light" | "dark";
 type ThemeContextValue = {
-    readonly theme: Theme;
-    readonly setTheme: (theme: Theme) => void;
-}
-export const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
-const STORAGE_KEY="lokestays-theme";
+  readonly theme: Theme;
+  readonly setTheme: (theme: Theme) => void;
+};
+export const ThemeContext = createContext<ThemeContextValue | undefined>(
+  undefined,
+);
+const STORAGE_KEY = "lokestays-theme";
 function isTheme(value: unknown): value is Theme {
   return value === "light" || value === "dark";
 }
@@ -20,9 +24,7 @@ function getInitialTheme(storageKey: string): Theme {
   }
   try {
     const storedTheme = window.localStorage.getItem(storageKey);
-    return storedTheme !== null && isTheme(storedTheme)
-      ? storedTheme
-      : "light";
+    return storedTheme !== null && isTheme(storedTheme) ? storedTheme : "light";
   } catch {
     return "light";
   }

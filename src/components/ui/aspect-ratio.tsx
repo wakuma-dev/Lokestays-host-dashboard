@@ -1,4 +1,4 @@
-import { cn } from "cn"
+import { cn } from "cn";
 function AspectRatio({
   ratio,
   className,
@@ -15,6 +15,6 @@ function AspectRatio({
       className={cn("relative aspect-(--ratio)", className)}
       {...props}
     />
-  )
+  );
 }
-export { AspectRatio }
+export { AspectRatio };

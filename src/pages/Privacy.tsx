@@ -3,12 +3,8 @@ import { Helmet } from "react-helmet-async";
 import { useOnboardingStore } from "../features/onboarding/store/onboardingStore";
 import { PRIVACY_TYPE_OPTIONS } from "@/features/onboarding/constants/privacy.constants";
 function PrivacyComponent() {
-  const privacyType = useOnboardingStore(
-    (state) => state.privacyType,
-  );
-  const setPrivacyType = useOnboardingStore(
-    (state) => state.setPrivacyType,
-  );
+  const privacyType = useOnboardingStore((state) => state.privacyType);
+  const setPrivacyType = useOnboardingStore((state) => state.setPrivacyType);
   function handlePrivacySelection(
     value: (typeof PRIVACY_TYPE_OPTIONS)[number]["value"],
   ) {

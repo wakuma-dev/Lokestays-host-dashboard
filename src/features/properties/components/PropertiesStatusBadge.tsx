@@ -3,7 +3,8 @@ import type { Properties } from "../types/properties.types";
 interface PropertiesStatusBadgeProps {
   status: Properties["status"];
 }
-const STATUS_CONFIG: Record<Properties["status"],
+const STATUS_CONFIG: Record<
+  Properties["status"],
   {
     label: string;
     className: string;
@@ -26,7 +27,9 @@ const STATUS_CONFIG: Record<Properties["status"],
     className: "border-red-500/30 bg-red-500/10 text-red-600",
   },
 };
-export default function PropertiesStatusBadge({status,}: PropertiesStatusBadgeProps) {
+export default function PropertiesStatusBadge({
+  status,
+}: PropertiesStatusBadgeProps) {
   const config = STATUS_CONFIG[status];
   return (
     <Badge variant="outline" className={config.className}>

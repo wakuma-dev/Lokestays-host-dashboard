@@ -1,19 +1,31 @@
-import { useState } from "react"
+import { useState } from "react";
 import { useNavigate, Link } from "@tanstack/react-router";
-import { useForm } from "@tanstack/react-form"
-import { Helmet } from "react-helmet-async"
+import { useForm } from "@tanstack/react-form";
+import { Helmet } from "react-helmet-async";
 import { FirebaseError } from "firebase/app";
-import { Card, CardContent, CardFooter, CardHeader, CardDescription, CardTitle } from "@/components/ui/card";
-import { MyInput, useLogin, loginSchema, type LoginDataType } from "@/features/auth";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardDescription,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  MyInput,
+  useLogin,
+  loginSchema,
+  type LoginDataType,
+} from "@/features/auth";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/toast";
 const AUTO_COMPLETE: Record<keyof LoginDataType, string> = {
   email: "email",
-  password: "current-password"
+  password: "current-password",
 };
 function getFirebaseLoginError(error: FirebaseError): string {
-  switch(error.code){
+  switch (error.code) {
     case "auth/invalid-credential":
       return "Incorrect email or password.";
     case "auth/user-not-found":
@@ -29,15 +41,11 @@ function getFirebaseLoginError(error: FirebaseError): string {
     case "auth/operation-not-allowed":
       return "Email login is currently disabled.";
     default:
-      console.error(
-        "Firebase Login Error:",
-        error.code,
-        error.message
-      );
+      console.error("Firebase Login Error:", error.code, error.message);
       return "Something went wrong. Please try again.";
   }
 }
-export default function Login(){
+export default function Login() {
   const navigate = useNavigate();
   const loginMutation = useLogin();
   const { add } = useToast();
@@ -45,11 +53,11 @@ export default function Login(){
   const form = useForm({
     defaultValues: {
       email: "",
-      password: ""
+      password: "",
     } satisfies LoginDataType,
     validators: {
       onBlur: loginSchema,
-      onSubmit: loginSchema
+      onSubmit: loginSchema,
     },
     onSubmit: async ({ value }) => {
       setLoginError("");
@@ -58,31 +66,32 @@ export default function Login(){
         add({
           type: "success",
           title: "Success",
-          description: "User login successfully"
+          description: "User login successfully",
         });
         await navigate({
           to: "/en",
-          replace: true
+          replace: true,
         });
       } catch (error) {
         add({
           type: "error",
           title: "Error",
-          description: "User couldn't login"
+          description: "User couldn't login",
         });
-        if(error instanceof FirebaseError){
+        if (error instanceof FirebaseError) {
           setLoginError(getFirebaseLoginError(error));
         } else {
           setLoginError("Something went wrong. Please try again");
           console.error("Unexpected error occurred", error);
         }
       }
-    }
+    },
   });
   return (
-    <main className="w-full bg-[#FDFDFD] text-[#111111] dark:text-[#ffffff] dark:bg-[#0A0A0A] fixed inset-0 h-dvh flex items-center justify-center
+    <main
+      className="w-full bg-[#FDFDFD] text-[#111111] dark:text-[#ffffff] dark:bg-[#0A0A0A] fixed inset-0 h-dvh flex items-center justify-center
                      overflow-hidden overscroll-none"
-                     >
+    >
       <Helmet>
         <title>Log in - Host dashboard | LokeStays</title>
         <meta
@@ -91,19 +100,24 @@ export default function Login(){
         />
       </Helmet>
       <div className="w-full flex items-center justify-center min-h-screen p-4">
-        <Card aria-labelledby="login-form-title"
-             className="bg-white/80 backdrop-blur-sm shadow-xl w-full max-w-lg mx-auto flex flex-col space-y-2">
+        <Card
+          aria-labelledby="login-form-title"
+          className="bg-white/80 backdrop-blur-sm shadow-xl w-full max-w-lg mx-auto flex flex-col space-y-2"
+        >
           <CardHeader className="flex flex-col items-center justify-center text-center -space-y-1.5">
-            <CardTitle id="login-form-title" 
-                      className="text-black text-[24px] leading-[32px] lg:text-[40px] font-semibold lg:leading-[44px] tracking-tight">
+            <CardTitle
+              id="login-form-title"
+              className="text-black text-[24px] leading-[32px] lg:text-[40px] font-semibold lg:leading-[44px] tracking-tight"
+            >
               Welcome Back
             </CardTitle>
             <CardDescription className="font-normal text-[#222222] tracking-normal text-[13px] leading-[17px] md:text-[15px] md:leading-[20px]">
-              Sign in to your host account to manage your properties, track bookings, and grow your rental business with Lokestays.
+              Sign in to your host account to manage your properties, track
+              bookings, and grow your rental business with Lokestays.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form 
+            <form
               id="login-form"
               noValidate
               onSubmit={(event) => {
@@ -111,10 +125,11 @@ export default function Login(){
                 event.stopPropagation();
                 void form.handleSubmit();
               }}
-              className="flex flex-col space-y-2.5">
+              className="flex flex-col space-y-2.5"
+            >
               <form.Field name="email">
                 {(field) => (
-                  <MyInput 
+                  <MyInput
                     field={field}
                     type="email"
                     placeholder="Email address"
@@ -124,7 +139,7 @@ export default function Login(){
               </form.Field>
               <form.Field name="password">
                 {(field) => (
-                  <MyInput 
+                  <MyInput
                     field={field}
                     isPasswordField
                     placeholder="Password"
@@ -133,31 +148,49 @@ export default function Login(){
                 )}
               </form.Field>
               {loginError && (
-                <p role="alert"
-                   aria-live="assertive"
-                   className="text-red-500 text-xs font-medium">
-                   {loginError}
+                <p
+                  role="alert"
+                  aria-live="assertive"
+                  className="text-red-500 text-xs font-medium"
+                >
+                  {loginError}
                 </p>
               )}
             </form>
           </CardContent>
           <CardFooter className="flex flex-col space-y-1.5 -mt-3">
-            <form.Subscribe selector={(state) => [state.isSubmitting, state.isValidating] as const}>
+            <form.Subscribe
+              selector={(state) =>
+                [state.isSubmitting, state.isValidating] as const
+              }
+            >
               {([isSubmitting, isValidating]) => (
-                <Button 
+                <Button
                   form="login-form"
                   variant="default"
                   type="submit"
-                  disabled={isSubmitting || loginMutation.isPending || isValidating}
-                  className="text-[15px] leading-[20px] w-full bg-[#0f766e] hover:bg-[#0d645d] text-white font-semibold cursor-pointer">
-                  {isSubmitting || loginMutation.isPending ? <Spinner className="w-5 h-5 text-white" /> : "Log in"}
+                  disabled={
+                    isSubmitting || loginMutation.isPending || isValidating
+                  }
+                  className="text-[15px] leading-[20px] w-full bg-[#0f766e] hover:bg-[#0d645d] text-white font-semibold cursor-pointer"
+                >
+                  {isSubmitting || loginMutation.isPending ? (
+                    <Spinner className="w-5 h-5 text-white" />
+                  ) : (
+                    "Log in"
+                  )}
                 </Button>
               )}
             </form.Subscribe>
-              <span className="text-[13px] text-[#222222] font-normal tracking-normal leading-[17px]">
-                Don't have an account?<Link to="/signup"
-                 className="ml-1.5 font-semibold text-[#0f766e] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 rounded-sm transition-colors">Sign up</Link>
-               </span>
+            <span className="text-[13px] text-[#222222] font-normal tracking-normal leading-[17px]">
+              Don't have an account?
+              <Link
+                to="/signup"
+                className="ml-1.5 font-semibold text-[#0f766e] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 rounded-sm transition-colors"
+              >
+                Sign up
+              </Link>
+            </span>
           </CardFooter>
         </Card>
       </div>

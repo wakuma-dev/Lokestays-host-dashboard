@@ -1,9 +1,4 @@
-import {
-  setDoc,
-  doc,
-  getDoc,
-  serverTimestamp,
-} from "firebase/firestore";
+import { setDoc, doc, getDoc, serverTimestamp } from "firebase/firestore";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -14,24 +9,15 @@ import {
   type User,
   getRedirectResult,
 } from "firebase/auth";
-import {
-  auth,
-  googleProvider,
-  facebookProvider,
-} from "@/lib/firebase/auth";
+import { auth, googleProvider, facebookProvider } from "@/lib/firebase/auth";
 import { db } from "@/lib/firebase/firestore";
-import type {
-  RegisterDataType,
-  LoginDataType,
-} from "@/features/auth";
+import type { RegisterDataType, LoginDataType } from "@/features/auth";
 const syncUserProfile = async (
   user: User,
   names?: Pick<RegisterDataType, "fullName">,
 ): Promise<void> => {
   if (!user.email) {
-    throw new Error(
-      "An email address is required to create a user profile.",
-    );
+    throw new Error("An email address is required to create a user profile.");
   }
   const userRef = doc(db, "users", user.uid);
   const snapshot = await getDoc(userRef);
@@ -42,15 +28,10 @@ const syncUserProfile = async (
       : "";
   const requestedFullName = names?.fullName?.trim() ?? "";
   const providerFullName = user.displayName?.trim() ?? "";
-  const fullName =
-    existingFullName || requestedFullName || providerFullName;
+  const fullName = existingFullName || requestedFullName || providerFullName;
   if (snapshot.exists()) {
     if (fullName && fullName !== existingFullName) {
-      await setDoc(
-        userRef,
-        { fullName },
-        { merge: true },
-      );
+      await setDoc(userRef, { fullName }, { merge: true });
     }
     return;
   }
@@ -64,9 +45,7 @@ const syncUserProfile = async (
     createdAt: serverTimestamp(),
   });
 };
-export const signup = async (
-  data: RegisterDataType,
-): Promise<void> => {
+export const signup = async (data: RegisterDataType): Promise<void> => {
   const { fullName, email, password } = data;
   const userCredential = await createUserWithEmailAndPassword(
     auth,
@@ -78,24 +57,16 @@ export const signup = async (
       fullName,
     });
   } catch (error: unknown) {
-    console.error(
-      "Failed to synchronize the user profile:",
-      error,
-    );
+    console.error("Failed to synchronize the user profile:", error);
     throw error;
   }
   try {
     await signOut(auth);
   } catch (error: unknown) {
-    console.error(
-      "Failed to sign out after registration:",
-      error,
-    );
+    console.error("Failed to sign out after registration:", error);
   }
 };
-export const login = async (
-  data: LoginDataType,
-): Promise<User> => {
+export const login = async (data: LoginDataType): Promise<User> => {
   const userCredential = await signInWithEmailAndPassword(
     auth,
     data.email.trim(),

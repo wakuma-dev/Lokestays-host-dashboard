@@ -125,10 +125,7 @@ export async function getPropertyDraftById(
     ) {
       throw error;
     }
-    if (
-      error instanceof FirebaseError &&
-      error.code === "permission-denied"
-    ) {
+    if (error instanceof FirebaseError && error.code === "permission-denied") {
       throw error;
     }
     const errorMessage =
@@ -211,14 +208,10 @@ export async function createPropertyDraft({
   } catch (error: unknown) {
     const errorMessage =
       error instanceof Error ? error.message : "Unknown database error";
-    throw new Error(
-      `Failed to create property draft: ${errorMessage}`,
-    );
+    throw new Error(`Failed to create property draft: ${errorMessage}`);
   }
 }
-export async function submitPropertyDraft(
-  draftId: string,
-): Promise<void> {
+export async function submitPropertyDraft(draftId: string): Promise<void> {
   const validatedDraftId = draftIdSchema.parse(draftId);
   const currentUser = auth.currentUser;
   if (!currentUser) {

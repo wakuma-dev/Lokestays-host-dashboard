@@ -1,7 +1,3 @@
-export default function BusinessSkeleton(){
-    return(
-    <div>
-        abebe
-    </div>
-    )
+export default function BusinessSkeleton() {
+  return <div>abebe</div>;
 }

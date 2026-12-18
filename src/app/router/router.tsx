@@ -7,18 +7,18 @@ export interface RouterContext {
 }
 const history = createBrowserHistory();
 export const router = createRouter({
-    routeTree,
-    context: {
-        authUser: null,
-        authLoading: false
-    },
-    basepath: "/Lokestays-host-dashboard",
-    defaultPreload: "intent",
-    scrollRestoration: true,
-    history
+  routeTree,
+  context: {
+    authUser: null,
+    authLoading: false,
+  },
+  basepath: "/Lokestays-host-dashboard",
+  defaultPreload: "intent",
+  scrollRestoration: true,
+  history,
 });
 declare module "@tanstack/react-router" {
-    interface Register {
-        router: typeof router
-    }
+  interface Register {
+    router: typeof router;
+  }
 }

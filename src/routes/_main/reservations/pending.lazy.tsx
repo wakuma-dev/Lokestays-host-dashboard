@@ -1,7 +1,7 @@
-import { createLazyFileRoute } from '@tanstack/react-router'
-export const Route = createLazyFileRoute('/_main/reservations/pending')({
+import { createLazyFileRoute } from "@tanstack/react-router";
+export const Route = createLazyFileRoute("/_main/reservations/pending")({
   component: RouteComponent,
-})
+});
 function RouteComponent() {
-  return <div>Hello "/_main/reservations/pending"!</div>
+  return <div>Hello "/_main/reservations/pending"!</div>;
 }

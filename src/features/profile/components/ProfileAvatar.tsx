@@ -7,9 +7,12 @@ interface ProfileAvatarProps {
   fullName: string;
   userId?: string;
 }
-export default function ProfileAvatar({ fullName, userId }: ProfileAvatarProps) {
+export default function ProfileAvatar({
+  fullName,
+  userId,
+}: ProfileAvatarProps) {
   const navigate = useNavigate();
- const { initials, backgroundColor } = useMemo(() => {
+  const { initials, backgroundColor } = useMemo(() => {
     const cleanName = fullName.trim();
     const extractedInitials = cleanName
       ? cleanName
@@ -21,14 +24,14 @@ export default function ProfileAvatar({ fullName, userId }: ProfileAvatarProps) 
     return {
       initials: extractedInitials,
       backgroundColor: getProfileAvatarBackgroundColor(
-        userId?.trim() || cleanName
+        userId?.trim() || cleanName,
       ),
     };
   }, [fullName, userId]);
   const handleNavigateToProfile = () => {
     navigate({ to: "/account/profile" });
   };
-return (
+  return (
     <button
       type="button"
       onClick={handleNavigateToProfile}

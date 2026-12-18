@@ -25,7 +25,7 @@ export const DEFAULT_BUSINESS_DRAFT_VALUES: BusinessDraftValues = {
   },
 };
 export function useBusinessForm(
-  initialValues: BusinessDraftValues = DEFAULT_BUSINESS_DRAFT_VALUES
+  initialValues: BusinessDraftValues = DEFAULT_BUSINESS_DRAFT_VALUES,
 ) {
   return useForm({
     defaultValues: initialValues,

@@ -1,30 +1,15 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  memo,
-} from "react";
+import { useCallback, useEffect, useRef, useState, memo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Camera, ImagePlus, X } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 import { useOnboardingStore } from "@/features/onboarding/store/onboardingStore";
 import { updatePropertyDraft } from "@/features/onboarding/api/onboarding.api";
-import {
-  type PropertyPhoto,
-} from "@/features/onboarding/service/cloudinary.service";
-import {
-  uploadPropertyPhotos,
-} from "@/features/onboarding/lib/uploadPropertyPhotos";
+import { type PropertyPhoto } from "@/features/onboarding/service/cloudinary.service";
+import { uploadPropertyPhotos } from "@/features/onboarding/lib/uploadPropertyPhotos";
 const MAX_PHOTOS = 20;
 const MIN_PHOTOS = 5;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
-const ACCEPTED_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/avif",
-];
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 interface LocalPhoto {
   readonly id: string;
   readonly file: File;
@@ -104,10 +89,7 @@ function PhotosComponent() {
         validPhotos.push(photo);
       }
       if (validPhotos.length > 0) {
-        setLocalPhotos((previous) => [
-          ...previous,
-          ...validPhotos,
-        ]);
+        setLocalPhotos((previous) => [...previous, ...validPhotos]);
       }
       if (errors.length > 0) {
         add({
@@ -198,9 +180,7 @@ function PhotosComponent() {
           ),
         ];
         const startingPosition =
-          existingPositions.length > 0
-            ? Math.max(...existingPositions) + 1
-            : 0;
+          existingPositions.length > 0 ? Math.max(...existingPositions) + 1 : 0;
         const uploadResult = await uploadPropertyPhotos(
           pendingPhotos.map((photo) => photo.file),
           startingPosition,
@@ -222,14 +202,9 @@ function PhotosComponent() {
       const successfullyUploaded = localPhotos
         .filter((photo) => nextUploadedPhotos.has(photo.id))
         .map((photo) => nextUploadedPhotos.get(photo.id))
-        .filter(
-          (photo): photo is PropertyPhoto => photo !== undefined,
-        )
+        .filter((photo): photo is PropertyPhoto => photo !== undefined)
         .sort((a, b) => a.position - b.position);
-      const updatedPhotos = [
-        ...photos,
-        ...successfullyUploaded,
-      ];
+      const updatedPhotos = [...photos, ...successfullyUploaded];
       // Persist before updating Zustand.
       await updatePropertyDraft(draftId, {
         photos: updatedPhotos,
@@ -301,7 +276,6 @@ function PhotosComponent() {
         />
       </Helmet>
       <div className="mx-auto pb-40 flex w-full max-w-2xl flex-col gap-6 md:gap-8">
-        {/* Header */}
         <header className="pt-16 md:pt-0 flex flex-col items-start space-y-1">
           <h1 className="text-[26px] font-semibold leading-[30px] tracking-tight md:text-[32px] md:leading-[36px]">
             Add some photos of your house
@@ -311,7 +285,6 @@ function PhotosComponent() {
             changes later.
           </p>
         </header>
-        {/* File input */}
         <input
           ref={inputRef}
           type="file"
@@ -326,7 +299,6 @@ function PhotosComponent() {
             event.target.value = "";
           }}
         />
-        {/* Upload area */}
         {totalPhotos === 0 && (
           <div
             onDragOver={(event) => {
@@ -334,11 +306,7 @@ function PhotosComponent() {
               setIsDragging(true);
             }}
             onDragLeave={(event) => {
-              if (
-                !event.currentTarget.contains(
-                  event.relatedTarget as Node,
-                )
-              ) {
+              if (!event.currentTarget.contains(event.relatedTarget as Node)) {
                 setIsDragging(false);
               }
             }}
@@ -373,12 +341,9 @@ function PhotosComponent() {
             </p>
           </div>
         )}
-        {/* Selected photos */}
         {totalPhotos > 0 && (
           <section className="flex flex-col gap-5">
-            {/* Photo grid */}
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {/* Previously uploaded photos */}
               {photos.map((photo) => (
                 <div
                   key={photo.id}
@@ -403,7 +368,6 @@ function PhotosComponent() {
                   </button>
                 </div>
               ))}
-              {/* Locally selected photos */}
               {localPhotos.map((photo) => (
                 <div
                   key={photo.id}
@@ -428,7 +392,6 @@ function PhotosComponent() {
                   </button>
                 </div>
               ))}
-              {/* Add more photos */}
               {totalPhotos < MAX_PHOTOS && (
                 <button
                   type="button"
@@ -447,13 +410,10 @@ function PhotosComponent() {
                     strokeWidth={1.5}
                     className="text-[#777777] dark:text-[#A1A1AA]"
                   />
-                  <span className="text-sm font-medium">
-                    Add photos
-                  </span>
+                  <span className="text-sm font-medium">Add photos</span>
                 </button>
               )}
             </div>
-            {/* Photo counter */}
             <div className="flex items-center justify-between">
               <p className="text-sm text-[#6c6c6c] dark:text-[#A1A1AA]">
                 {totalPhotos} of {MAX_PHOTOS} photos
@@ -464,7 +424,6 @@ function PhotosComponent() {
                   : `${Math.max(0, MIN_PHOTOS - photos.length)} more required`}
               </p>
             </div>
-            {/* Upload button */}
             {localPhotos.length > 0 && (
               <button
                 type="button"
@@ -483,7 +442,6 @@ function PhotosComponent() {
             )}
           </section>
         )}
-        {/* Upload requirements */}
         <p className="text-sm text-[#777777] dark:text-[#A1A1AA]">
           JPG, JPEG, PNG or WEBP or AVIF. Maximum 10 MB per photo.
         </p>

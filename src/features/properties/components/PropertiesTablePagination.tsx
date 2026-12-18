@@ -24,8 +24,7 @@ export function PropertiesTablePagination({
   onNextPage,
   onPreviousPage,
 }: PropertiesTablePaginationProps) {
-  const startRow =
-    rowCount === 0 ? 0 : pageIndex * pageSize + 1;
+  const startRow = rowCount === 0 ? 0 : pageIndex * pageSize + 1;
   const endRow = pageIndex * pageSize + rowCount;
   return (
     <div className="flex w-full items-center justify-between p-2">
@@ -52,9 +51,7 @@ export function PropertiesTablePagination({
             />
           </PaginationItem>
           <PaginationItem>
-            <span className="px-3 text-sm font-medium">
-              {pageIndex + 1}
-            </span>
+            <span className="px-3 text-sm font-medium">{pageIndex + 1}</span>
           </PaginationItem>
           {hasNextPage && (
             <PaginationItem>

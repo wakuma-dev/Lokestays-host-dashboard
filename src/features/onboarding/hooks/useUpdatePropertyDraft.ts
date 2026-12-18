@@ -7,7 +7,6 @@ interface UpdatePropertyDraftVariables {
 }
 export function useUpdatePropertyDraft() {
   return useMutation<void, Error, UpdatePropertyDraftVariables>({
-    mutationFn: ({ draftId, data }) =>
-      updatePropertyDraft(draftId, data),
+    mutationFn: ({ draftId, data }) => updatePropertyDraft(draftId, data),
   });
 }

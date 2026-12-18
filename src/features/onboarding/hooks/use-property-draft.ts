@@ -14,8 +14,10 @@ import {
 import type { UpdatePropertyDraft } from "../schema/update-property-draft.schema";
 export const propertyDraftKeys = {
   all: ["property-drafts"] as const,
-  byHost: (hostId: string) => [...propertyDraftKeys.all, "host", hostId] as const,
-  byId: (draftId: string, hostId: string) => [...propertyDraftKeys.all, "detail", hostId, draftId] as const,
+  byHost: (hostId: string) =>
+    [...propertyDraftKeys.all, "host", hostId] as const,
+  byId: (draftId: string, hostId: string) =>
+    [...propertyDraftKeys.all, "detail", hostId, draftId] as const,
 } as const;
 export interface UpdateDraftVariables {
   readonly draftId: string;
@@ -23,7 +25,7 @@ export interface UpdateDraftVariables {
   readonly data: UpdatePropertyDraft;
 }
 export function usePropertyDrafts(
-  hostId: string
+  hostId: string,
 ): UseQueryResult<PropertyDraftWithId[], Error> {
   return useQuery({
     queryKey: propertyDraftKeys.byHost(hostId),
@@ -36,7 +38,7 @@ export function usePropertyDrafts(
 }
 export function usePropertyDraft(
   draftId: string,
-  hostId: string
+  hostId: string,
 ): UseQueryResult<PropertyDraftWithId | null, Error> {
   return useQuery({
     queryKey: propertyDraftKeys.byId(draftId, hostId),
@@ -58,11 +60,16 @@ export function useUpdatePropertyDraft(): UseMutationResult<
     mutationKey: ["property-drafts", "update"],
     mutationFn: ({ draftId, data }) => updatePropertyDraft(draftId, data),
     onMutate: async ({ draftId, hostId, data }) => {
-      await queryClient.cancelQueries({ queryKey: propertyDraftKeys.byId(draftId, hostId) });
-      await queryClient.cancelQueries({ queryKey: propertyDraftKeys.byHost(hostId) });
-      const previousDraft = queryClient.getQueryData<PropertyDraftWithId | null>(
-        propertyDraftKeys.byId(draftId, hostId)
-      );
+      await queryClient.cancelQueries({
+        queryKey: propertyDraftKeys.byId(draftId, hostId),
+      });
+      await queryClient.cancelQueries({
+        queryKey: propertyDraftKeys.byHost(hostId),
+      });
+      const previousDraft =
+        queryClient.getQueryData<PropertyDraftWithId | null>(
+          propertyDraftKeys.byId(draftId, hostId),
+        );
       if (previousDraft) {
         queryClient.setQueryData<PropertyDraftWithId | null>(
           propertyDraftKeys.byId(draftId, hostId),
@@ -75,7 +82,7 @@ export function useUpdatePropertyDraft(): UseMutationResult<
               ...(data as Partial<PropertyDraftWithId>),
               updatedAt: new Date() as any,
             } as PropertyDraftWithId;
-          }
+          },
         );
       }
       return { previousDraft };
@@ -84,7 +91,7 @@ export function useUpdatePropertyDraft(): UseMutationResult<
       if (context?.previousDraft !== undefined) {
         queryClient.setQueryData(
           propertyDraftKeys.byId(variables.draftId, variables.hostId),
-          context.previousDraft
+          context.previousDraft,
         );
       }
     },

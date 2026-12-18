@@ -5,10 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import type { BusinessFormApi } from "../form/business.form";
-import {
-  LEGAL_STRUCTURES,
-  type LegalStructure,
-} from "../types/business.types";
+import { LEGAL_STRUCTURES, type LegalStructure } from "../types/business.types";
 const BUSINESS_NAME_MAX_LENGTH = 100;
 const BUSINESS_DESCRIPTION_MAX_LENGTH = 500;
 const REGISTERED_NAME_MAX_LENGTH = 120;
@@ -25,7 +22,7 @@ const LEGAL_STRUCTURE_LABELS: Readonly<Record<LegalStructure, string>> = {
   private_limited_company: "Private limited company (PLC)",
 };
 function extractFieldErrorMessage(
-  errors: readonly FormFieldErrorEntry[]
+  errors: readonly FormFieldErrorEntry[],
 ): string | undefined {
   for (const entry of errors) {
     if (typeof entry === "string" && entry.trim().length > 0) {
@@ -102,9 +99,9 @@ export default function BusinessInformationField({
   }, [form, onCancel]);
   const handleSaveClick = useCallback(async () => {
     try {
-       await form.handleSubmit();
-    } catch(error: unknown){
-       console.error("Failed to save business details:", error);
+      await form.handleSubmit();
+    } catch (error: unknown) {
+      console.error("Failed to save business details:", error);
     }
   }, [form]);
   return (
@@ -117,10 +114,13 @@ export default function BusinessInformationField({
           Complete your identity, contact, address, and legal details.
         </p>
       </header>
-      { }
+      {}
       <section aria-labelledby={identityHeadingId} className="space-y-5">
         <header className="space-y-1">
-          <h3 id={identityHeadingId} className="text-[18px] leading-[26px] tracking-tight font-medium text-[#111111] dark:text-[#ffffff]">
+          <h3
+            id={identityHeadingId}
+            className="text-[18px] leading-[26px] tracking-tight font-medium text-[#111111] dark:text-[#ffffff]"
+          >
             Business information
           </h3>
           <p className="text-[14px] leading-[20px] font-normal text-muted-foreground">
@@ -129,8 +129,11 @@ export default function BusinessInformationField({
         </header>
         <form.Field name="businessName">
           {(field) => {
-            const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-            const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+            const errorMessage = extractFieldErrorMessage(
+              field.state.meta.errors,
+            );
+            const hasError =
+              field.state.meta.isTouched && Boolean(errorMessage);
             const describedBy = hasError
               ? `${businessNameHintId} ${businessNameErrorId}`
               : businessNameHintId;
@@ -159,7 +162,10 @@ export default function BusinessInformationField({
                   message={errorMessage}
                   isVisible={hasError}
                 />
-                <p id={businessNameHintId} className="text-xs text-muted-foreground">
+                <p
+                  id={businessNameHintId}
+                  className="text-xs text-muted-foreground"
+                >
                   Use the name guests will recognize.
                 </p>
               </div>
@@ -168,8 +174,11 @@ export default function BusinessInformationField({
         </form.Field>
         <form.Field name="description">
           {(field) => {
-            const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-            const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+            const errorMessage = extractFieldErrorMessage(
+              field.state.meta.errors,
+            );
+            const hasError =
+              field.state.meta.isTouched && Boolean(errorMessage);
             const describedBy = hasError
               ? `${descriptionCounterId} ${descriptionErrorId}`
               : descriptionCounterId;
@@ -203,7 +212,8 @@ export default function BusinessInformationField({
                     aria-live="polite"
                     className="text-xs text-muted-foreground"
                   >
-                    {(field.state.value ?? "").length}/{BUSINESS_DESCRIPTION_MAX_LENGTH}
+                    {(field.state.value ?? "").length}/
+                    {BUSINESS_DESCRIPTION_MAX_LENGTH}
                   </span>
                 </div>
               </div>
@@ -211,7 +221,6 @@ export default function BusinessInformationField({
           }}
         </form.Field>
       </section>
-      {/* 3. Contact Details (`contact.email`, `contact.phone`) */}
       <section aria-labelledby={contactHeadingId} className="space-y-4">
         <header className="space-y-1">
           <h3 id={contactHeadingId} className="text-base font-semibold">
@@ -224,8 +233,11 @@ export default function BusinessInformationField({
         <div className="grid gap-4 sm:grid-cols-2">
           <form.Field name="contact.email">
             {(field) => {
-              const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-              const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+              const errorMessage = extractFieldErrorMessage(
+                field.state.meta.errors,
+              );
+              const hasError =
+                field.state.meta.isTouched && Boolean(errorMessage);
               const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
                 field.handleChange(event.target.value);
               };
@@ -256,8 +268,11 @@ export default function BusinessInformationField({
           </form.Field>
           <form.Field name="contact.phone">
             {(field) => {
-              const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-              const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+              const errorMessage = extractFieldErrorMessage(
+                field.state.meta.errors,
+              );
+              const hasError =
+                field.state.meta.isTouched && Boolean(errorMessage);
               const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
                 field.handleChange(event.target.value);
               };
@@ -288,7 +303,6 @@ export default function BusinessInformationField({
           </form.Field>
         </div>
       </section>
-      {/* 4. Address (`address.country`, `address.city`, `address.subCity`, `address.streetAddress`) */}
       <section aria-labelledby={addressHeadingId} className="space-y-4">
         <header className="space-y-1">
           <h3 id={addressHeadingId} className="text-base font-semibold">
@@ -301,8 +315,11 @@ export default function BusinessInformationField({
         <div className="grid gap-4 sm:grid-cols-2">
           <form.Field name="address.country">
             {(field) => {
-              const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-              const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+              const errorMessage = extractFieldErrorMessage(
+                field.state.meta.errors,
+              );
+              const hasError =
+                field.state.meta.isTouched && Boolean(errorMessage);
               const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
                 field.handleChange(event.target.value);
               };
@@ -333,8 +350,11 @@ export default function BusinessInformationField({
           </form.Field>
           <form.Field name="address.city">
             {(field) => {
-              const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-              const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+              const errorMessage = extractFieldErrorMessage(
+                field.state.meta.errors,
+              );
+              const hasError =
+                field.state.meta.isTouched && Boolean(errorMessage);
               const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
                 field.handleChange(event.target.value);
               };
@@ -365,8 +385,11 @@ export default function BusinessInformationField({
           </form.Field>
           <form.Field name="address.subCity">
             {(field) => {
-              const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-              const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+              const errorMessage = extractFieldErrorMessage(
+                field.state.meta.errors,
+              );
+              const hasError =
+                field.state.meta.isTouched && Boolean(errorMessage);
               const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
                 field.handleChange(event.target.value);
               };
@@ -396,8 +419,11 @@ export default function BusinessInformationField({
           </form.Field>
           <form.Field name="address.streetAddress">
             {(field) => {
-              const errorMessage = extractFieldErrorMessage(field.state.meta.errors);
-              const hasError = field.state.meta.isTouched && Boolean(errorMessage);
+              const errorMessage = extractFieldErrorMessage(
+                field.state.meta.errors,
+              );
+              const hasError =
+                field.state.meta.isTouched && Boolean(errorMessage);
               const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
                 field.handleChange(event.target.value);
               };
@@ -413,7 +439,9 @@ export default function BusinessInformationField({
                     value={field.state.value}
                     disabled={isDisabled}
                     aria-invalid={hasError}
-                    aria-describedby={hasError ? streetAddressErrorId : undefined}
+                    aria-describedby={
+                      hasError ? streetAddressErrorId : undefined
+                    }
                     onBlur={field.handleBlur}
                     onChange={handleChange}
                   />
@@ -428,7 +456,6 @@ export default function BusinessInformationField({
           </form.Field>
         </div>
       </section>
-      {/* 5. Legal Details (`legal.legalStructure`, `legal.registeredName`, `legal.registrationNumber`) */}
       <form.Subscribe selector={(state) => state.values.businessType}>
         {(businessType) => {
           const isRegistered = businessType === "registered";
@@ -448,19 +475,18 @@ export default function BusinessInformationField({
                 <form.Field name="legal.legalStructure">
                   {(field) => {
                     const errorMessage = extractFieldErrorMessage(
-                      field.state.meta.errors
+                      field.state.meta.errors,
                     );
                     const hasError =
                       field.state.meta.isTouched && Boolean(errorMessage);
                     const handleSelectChange = (
-                      event: ChangeEvent<HTMLSelectElement>
+                      event: ChangeEvent<HTMLSelectElement>,
                     ) => {
                       const rawValue = event.target.value;
                       const matchedStructure = (
                         LEGAL_STRUCTURES as readonly string[]
                       ).find((item) => item === rawValue) as
-                        | LegalStructure
-                        | undefined;
+                        LegalStructure | undefined;
                       field.handleChange(matchedStructure ?? null);
                     };
                     return (
@@ -482,7 +508,7 @@ export default function BusinessInformationField({
                           className={cn(
                             "flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors",
                             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                            "disabled:cursor-not-allowed disabled:opacity-50"
+                            "disabled:cursor-not-allowed disabled:opacity-50",
                           )}
                         >
                           <option value="">Select legal structure</option>
@@ -504,12 +530,12 @@ export default function BusinessInformationField({
                 <form.Field name="legal.registeredName">
                   {(field) => {
                     const errorMessage = extractFieldErrorMessage(
-                      field.state.meta.errors
+                      field.state.meta.errors,
                     );
                     const hasError =
                       field.state.meta.isTouched && Boolean(errorMessage);
                     const handleChange = (
-                      event: ChangeEvent<HTMLInputElement>
+                      event: ChangeEvent<HTMLInputElement>,
                     ) => {
                       field.handleChange(event.target.value);
                     };
@@ -545,12 +571,12 @@ export default function BusinessInformationField({
                 <form.Field name="legal.registrationNumber">
                   {(field) => {
                     const errorMessage = extractFieldErrorMessage(
-                      field.state.meta.errors
+                      field.state.meta.errors,
                     );
                     const hasError =
                       field.state.meta.isTouched && Boolean(errorMessage);
                     const handleChange = (
-                      event: ChangeEvent<HTMLInputElement>
+                      event: ChangeEvent<HTMLInputElement>,
                     ) => {
                       field.handleChange(event.target.value);
                     };
@@ -588,7 +614,6 @@ export default function BusinessInformationField({
           );
         }}
       </form.Subscribe>
-      {/* 6. Cancel & Save Actions */}
       <form.Subscribe
         selector={(state) => ({
           isSubmitting: state.isSubmitting,

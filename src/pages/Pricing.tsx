@@ -63,8 +63,8 @@ function PricingComponent() {
             Now, set your price
           </h1>
           <p className="text-[16px] font-normal leading-[20px] text-[#6c6c6c] md:text-[18px] md:leading-[24px]">
-            You can change your price anytime. Choose a nightly price that
-            works for you and your guests.
+            You can change your price anytime. Choose a nightly price that works
+            for you and your guests.
           </p>
         </header>
         <section className="rounded-2xl border border-[#E5E5E5] bg-white p-4 dark:border-[#27272A] dark:bg-[#111111] sm:p-8">
@@ -98,9 +98,7 @@ function PricingComponent() {
                   autoComplete="off"
                   placeholder="0"
                   value={price}
-                  onChange={(event) =>
-                    handlePriceChange(event.target.value)
-                  }
+                  onChange={(event) => handlePriceChange(event.target.value)}
                   className="min-w-0 w-full border-none bg-transparent text-3xl font-semibold outline-none active:border-none placeholder:text-[#BDBDBD] dark:placeholder:text-[#52525B]"
                 />
               </div>
@@ -151,9 +149,7 @@ function PricingComponent() {
           </div>
           <div className="my-5 border-t border-[#E5E5E5] dark:border-[#27272A]" />
           <div className="flex items-center justify-between text-sm">
-            <span className="text-[#717171] dark:text-[#A6ADBB]">
-              7 nights
-            </span>
+            <span className="text-[#717171] dark:text-[#A6ADBB]">7 nights</span>
             <span className="font-semibold">
               {new Intl.NumberFormat("en-ET").format(
                 isValidPrice ? numericPrice * 7 : 0,

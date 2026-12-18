@@ -1,5 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteProperty, getAllProperties, updateProperty } from "@/features/properties";
+import {
+  deleteProperty,
+  getAllProperties,
+  updateProperty,
+} from "@/features/properties";
 import type { QueryKey } from "@tanstack/react-query";
 import type { UpdatePropertyParams } from "../types/UpdatePropery.types";
 type PropertiesPage = Awaited<ReturnType<typeof getAllProperties>>;
@@ -16,14 +20,13 @@ export function useUpdatePropertyMutation() {
     mutationFn: async (params) => {
       await updateProperty(params);
     },
-     onMutate: async (params) => {
+    onMutate: async (params) => {
       await queryClient.cancelQueries({
         queryKey: ["propertyDrafts", "list"],
       });
-      const previousPages =
-        queryClient.getQueriesData<PropertiesPage>({
-          queryKey: ["propertyDrafts", "list"],
-        });
+      const previousPages = queryClient.getQueriesData<PropertiesPage>({
+        queryKey: ["propertyDrafts", "list"],
+      });
       const { propertyDraftId, ...updates } = params;
       for (const [queryKey, page] of previousPages) {
         if (!page) continue;
@@ -57,24 +60,29 @@ export function useUpdatePropertyMutation() {
 }
 export function useDeletePropertyMutation() {
   const queryClient = useQueryClient();
-   return useMutation<void, Error, string, { previousPages: PreviousPropertiesPages }>({
+  return useMutation<
+    void,
+    Error,
+    string,
+    { previousPages: PreviousPropertiesPages }
+  >({
     mutationKey: ["propertyDrafts", "delete"],
     mutationFn: (propertyDraftId) => deleteProperty(propertyDraftId),
     onMutate: async (propertyDraftId) => {
       await queryClient.cancelQueries({
-    queryKey: ["propertyDrafts", "list"],
+        queryKey: ["propertyDrafts", "list"],
       });
       const previousPages = queryClient.getQueriesData<PropertiesPage>({
-    queryKey: ["propertyDrafts", "list"],
+        queryKey: ["propertyDrafts", "list"],
       });
       for (const [queryKey, page] of previousPages) {
-    if (!page) continue;
-    queryClient.setQueryData<PropertiesPage>(queryKey, {
-      ...page,
-      properties: page.properties.filter(
-        (property) => property.id !== propertyDraftId,
-      ),
-    });
+        if (!page) continue;
+        queryClient.setQueryData<PropertiesPage>(queryKey, {
+          ...page,
+          properties: page.properties.filter(
+            (property) => property.id !== propertyDraftId,
+          ),
+        });
       }
       return { previousPages };
     },
@@ -85,7 +93,7 @@ export function useDeletePropertyMutation() {
         }
       }
     },
-  onSettled: async () => {
+    onSettled: async () => {
       await queryClient.invalidateQueries({
         queryKey: ["propertyDrafts"],
       });

@@ -41,7 +41,7 @@ const sidebarLinks: readonly LinkItem[] = [
     path: "/properties",
     label: "Properties",
     icon: House,
-      subLinks: [
+    subLinks: [
       {
         path: "/properties",
         label: "All Properties",
@@ -58,7 +58,6 @@ const sidebarLinks: readonly LinkItem[] = [
         icon: CalendarDays,
       },
     ],
- 
   },
   {
     path: "/reservations",
@@ -156,22 +155,31 @@ interface SidebarMenuProps {
   readonly onItemClick?: () => void;
   readonly variant?: "desktop" | "mobile";
 }
-export default function SidebarMenu({ onItemClick, variant }: SidebarMenuProps): JSX.Element {
+export default function SidebarMenu({
+  onItemClick,
+  variant,
+}: SidebarMenuProps): JSX.Element {
   const router = useRouterState();
   const currentPath = router.location.pathname;
   const isMobile = variant === "mobile";
   const isCollapsed = useMenuStore((state) => state.isCollapsed) && !isMobile;
-  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>(
+    {},
+  );
   const toggleExpand = (label: string) => {
-    if (isCollapsed) return; 
+    if (isCollapsed) return;
     setExpandedItems((prev) => ({ ...prev, [label]: !prev[label] }));
   };
   return (
-    <nav aria-label="Main navigation" className="flex flex-col gap-1.5 px-4 py-2">
+    <nav
+      aria-label="Main navigation"
+      className="flex flex-col gap-1.5 px-4 py-2"
+    >
       {sidebarLinks.map((link) => {
         const Icon = link.icon;
         const hasSubLinks = link.subLinks && link.subLinks.length > 0;
-        const isChildActive = hasSubLinks && link.subLinks?.some((sub) => currentPath === sub.path);
+        const isChildActive =
+          hasSubLinks && link.subLinks?.some((sub) => currentPath === sub.path);
         const isActive = currentPath === link.path || isChildActive;
         const isExpanded = expandedItems[link.label] || isChildActive;
         return (
@@ -189,8 +197,8 @@ export default function SidebarMenu({ onItemClick, variant }: SidebarMenuProps):
                       ? "bg-gray-100 text-gray-900 font-semibold dark:bg-gray-800 dark:text-white"
                       : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
                     : isActive
-                    ? "bg-white/10 text-[#3e3529] font-semibold"
-                    : "text-[#222222] dark:text-[#cec8b2] hover:dark:bg-[#1B1B1B] hover:bg-[#FAFAFA] hover:dark:text-white hover:text-black"
+                      ? "bg-white/10 text-[#3e3529] font-semibold"
+                      : "text-[#222222] dark:text-[#cec8b2] hover:dark:bg-[#1B1B1B] hover:bg-[#FAFAFA] hover:dark:text-white hover:text-black"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -230,8 +238,8 @@ export default function SidebarMenu({ onItemClick, variant }: SidebarMenuProps):
                       ? "bg-gray-100 text-gray-900 font-semibold dark:bg-gray-800 dark:text-white"
                       : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
                     : isActive
-                    ? "bg-white/10 text-white font-semibold"
-                    : "text-[#222222] dark:text-[#cec8b2] hover:dark:text-white hover:dark:bg-[#1b1b1b] hover:bg-[#FAFAFA] hover:text-black"
+                      ? "bg-white/10 text-white font-semibold"
+                      : "text-[#222222] dark:text-[#cec8b2] hover:dark:text-white hover:dark:bg-[#1b1b1b] hover:bg-[#FAFAFA] hover:text-black"
                 }`}
               >
                 {Icon && <Icon className="h-5 w-5 shrink-0" />}
@@ -250,7 +258,6 @@ export default function SidebarMenu({ onItemClick, variant }: SidebarMenuProps):
                 </AnimatePresence>
               </Link>
             )}
-            {/* Sub-links / Accordion tree */}
             {hasSubLinks && !isCollapsed && (
               <AnimatePresence>
                 {isExpanded && (

@@ -6,8 +6,7 @@ export const PAYMENT_PROVIDERS = [
   "dashen",
   "abyssinia",
 ] as const;
-export type PaymentProvider =
-  (typeof PAYMENT_PROVIDERS)[number];
+export type PaymentProvider = (typeof PAYMENT_PROVIDERS)[number];
 export const PAYMENT_STATUSES = [
   "unpaid",
   "pending",
@@ -16,5 +15,4 @@ export const PAYMENT_STATUSES = [
   "failed",
   "cancelled",
 ] as const;
-export type PaymentStatus =
-  (typeof PAYMENT_STATUSES)[number];
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];

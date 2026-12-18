@@ -1,7 +1,3 @@
-export default function PrivacyPolicy(){
-    return(
-        <main>
-            privacy
-        </main>
-    )
+export default function PrivacyPolicy() {
+  return <main>privacy</main>;
 }

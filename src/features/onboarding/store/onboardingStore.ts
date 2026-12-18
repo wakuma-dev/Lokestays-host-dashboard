@@ -1,8 +1,5 @@
 import { create } from "zustand";
-import {
-  persist,
-  createJSONStorage,
-} from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 import type {
   PropertyStructure,
   PropertyAmenity,
@@ -18,11 +15,7 @@ export interface PropertyBasics {
   readonly beds: number;
   readonly bathrooms: number;
 }
-export type PropertyDraftStatus =
-  | "draft"
-  | "pending"
-  | "approved"
-  | "rejected";
+export type PropertyDraftStatus = "draft" | "pending" | "approved" | "rejected";
 interface HydratePropertyDraft {
   readonly id: string;
   readonly structure: PropertyStructure | null;
@@ -67,13 +60,9 @@ interface OnboardingState {
   readonly setStructure: (structure: PropertyStructure) => void;
   readonly setPrivacyType: (privacyType: PrivacyType) => void;
   readonly setPropertyBasics: (basics: PropertyBasics) => void;
-  readonly setAmenities: (
-    amenities: readonly PropertyAmenity[],
-  ) => void;
+  readonly setAmenities: (amenities: readonly PropertyAmenity[]) => void;
   readonly toggleAmenity: (amenity: PropertyAmenity) => void;
-  readonly setRoomAmenities: (
-    amenities: readonly RoomAmenities[],
-  ) => void;
+  readonly setRoomAmenities: (amenities: readonly RoomAmenities[]) => void;
   readonly toggleRoomAmenity: (amenity: RoomAmenities) => void;
   readonly setPricing: (pricePerNight: number) => void;
   readonly setPaymentProvider: (
@@ -164,10 +153,8 @@ export const useOnboardingStore = create<OnboardingState>()(
           pricePerNight,
           currency: "ETB",
         }),
-      setPaymentProvider: (paymentProvider) =>
-        set({ paymentProvider }),
-      setPaymentAccount: (paymentAccount) =>
-        set({ paymentAccount }),
+      setPaymentProvider: (paymentProvider) => set({ paymentProvider }),
+      setPaymentAccount: (paymentAccount) => set({ paymentAccount }),
       hydrateDraft: (draft) =>
         set({
           draftId: draft.id,
@@ -179,9 +166,7 @@ export const useOnboardingStore = create<OnboardingState>()(
           beds: draft.beds ?? 0,
           bathrooms: draft.bathrooms ?? 0,
           amenities: [...new Set(draft.amenities ?? [])],
-          roomAmenities: [
-            ...new Set(draft.roomAmenities ?? []),
-          ],
+          roomAmenities: [...new Set(draft.roomAmenities ?? [])],
           photos: [...(draft.photos ?? [])],
           pricePerNight: draft.pricePerNight ?? 0,
           currency: draft.currency ?? "ETB",

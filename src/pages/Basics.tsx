@@ -36,13 +36,8 @@ const COUNTERS: readonly CounterConfig[] = [
   },
 ];
 function BasicsComponent() {
-  const {
-    guestCapacity,
-    bedrooms,
-    beds,
-    bathrooms,
-    setPropertyBasics,
-  } = useOnboardingStore();
+  const { guestCapacity, bedrooms, beds, bathrooms, setPropertyBasics } =
+    useOnboardingStore();
   const basics = {
     guestCapacity,
     bedrooms,
@@ -82,7 +77,7 @@ function BasicsComponent() {
           name="description"
           content="Tell us about the guest capacity, bedrooms, beds and bathrooms of your property."
         />
-           <body className="overflow-hidden overscroll-none h-dvh" />
+        <body className="overflow-hidden overscroll-none h-dvh" />
       </Helmet>
       <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-6 md:gap-8">
         <header className="flex flex-col items-start space-y-1">

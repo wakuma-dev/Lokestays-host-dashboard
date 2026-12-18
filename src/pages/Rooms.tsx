@@ -139,9 +139,7 @@ const AmenityCard = memo(function AmenityCard({
   );
 });
 function RoomsComponent() {
-  const roomAmenities = useOnboardingStore(
-    (state) => state.roomAmenities,
-  );
+  const roomAmenities = useOnboardingStore((state) => state.roomAmenities);
   const toggleRoomAmenity = useOnboardingStore(
     (state) => state.toggleRoomAmenity,
   );
