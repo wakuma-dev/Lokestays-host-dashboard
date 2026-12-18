@@ -1,0 +1,1 @@
+import{m as e,n as t}from"./fileRoute-f6wPvN5u-v2.js";var n=e(),r=t(`/_main/settings`)({component:i});function i(){return(0,n.jsx)(`div`,{children:`Hello "/_main/settings"!`})}export{r as Route};
