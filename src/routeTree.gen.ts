@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as MainRouteImport } from './routes/_main'
 import { Route as OnboardingRouteRouteImport } from './routes/_onboarding/route'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as MainAnalyticsRouteImport } from './routes/_main/analytics'
 import { Route as MainEnRouteImport } from './routes/_main/en'
 import { Route as MainPrivacyPolicyRouteImport } from './routes/_main/privacy-policy'
 import { Route as MainPropertiesRouteRouteImport } from './routes/_main/properties/route'
@@ -102,6 +103,11 @@ const AuthSignupLazyRoute = AuthSignupLazyRouteImport.update({
   path: '/signup',
   getParentRoute: () => AuthRoute,
 } as any).lazy(() => import('./routes/_auth/signup.lazy').then((d) => d.Route))
+const MainAnalyticsRoute = MainAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => MainRoute,
+} as any)
 const MainEnRoute = MainEnRouteImport.update({
   id: '/en',
   path: '/en',
@@ -315,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/properties': typeof MainPropertiesRouteRouteWithChildren
   '/reservations': typeof MainReservationsRouteRouteWithChildren
   '/login': typeof AuthLoginRoute
+  '/analytics': typeof MainAnalyticsRoute
   '/en': typeof MainEnRoute
   '/privacy-policy': typeof MainPrivacyPolicyRoute
   '/terms-of-services': typeof MainTermsOfServicesRoute
@@ -349,6 +356,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof AuthLoginRoute
+  '/analytics': typeof MainAnalyticsRoute
   '/en': typeof MainEnRoute
   '/privacy-policy': typeof MainPrivacyPolicyRoute
   '/terms-of-services': typeof MainTermsOfServicesRoute
@@ -389,6 +397,7 @@ export interface FileRoutesById {
   '/_main/properties': typeof MainPropertiesRouteRouteWithChildren
   '/_main/reservations': typeof MainReservationsRouteRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
+  '/_main/analytics': typeof MainAnalyticsRoute
   '/_main/en': typeof MainEnRoute
   '/_main/privacy-policy': typeof MainPrivacyPolicyRoute
   '/_main/terms-of-services': typeof MainTermsOfServicesRoute
@@ -427,6 +436,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/reservations'
     | '/login'
+    | '/analytics'
     | '/en'
     | '/privacy-policy'
     | '/terms-of-services'
@@ -461,6 +471,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/analytics'
     | '/en'
     | '/privacy-policy'
     | '/terms-of-services'
@@ -500,6 +511,7 @@ export interface FileRouteTypes {
     | '/_main/properties'
     | '/_main/reservations'
     | '/_auth/login'
+    | '/_main/analytics'
     | '/_main/en'
     | '/_main/privacy-policy'
     | '/_main/terms-of-services'
@@ -582,6 +594,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/signup'
       preLoaderRoute: typeof AuthSignupLazyRouteImport
       parentRoute: typeof AuthRoute
+    }
+    '/_main/analytics': {
+      id: '/_main/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof MainAnalyticsRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/en': {
       id: '/_main/en'
@@ -897,6 +916,7 @@ const MainReservationsRouteRouteWithChildren =
 interface MainRouteChildren {
   MainPropertiesRouteRoute: typeof MainPropertiesRouteRouteWithChildren
   MainReservationsRouteRoute: typeof MainReservationsRouteRouteWithChildren
+  MainAnalyticsRoute: typeof MainAnalyticsRoute
   MainEnRoute: typeof MainEnRoute
   MainPrivacyPolicyRoute: typeof MainPrivacyPolicyRoute
   MainTermsOfServicesRoute: typeof MainTermsOfServicesRoute
@@ -914,6 +934,7 @@ interface MainRouteChildren {
 const MainRouteChildren: MainRouteChildren = {
   MainPropertiesRouteRoute: MainPropertiesRouteRouteWithChildren,
   MainReservationsRouteRoute: MainReservationsRouteRouteWithChildren,
+  MainAnalyticsRoute: MainAnalyticsRoute,
   MainEnRoute: MainEnRoute,
   MainPrivacyPolicyRoute: MainPrivacyPolicyRoute,
   MainTermsOfServicesRoute: MainTermsOfServicesRoute,

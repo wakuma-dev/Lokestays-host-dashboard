@@ -33,7 +33,7 @@ const sidebarLinks: readonly LinkItem[] = [
     icon: LayoutDashboard,
   },
   {
-    path: "/dashboard/analytics",
+    path: "/analytics",
     label: "Analytics",
     icon: ChartNoAxesCombined,
   },

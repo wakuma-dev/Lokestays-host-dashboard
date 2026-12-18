@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { PropertiesTable } from "@/features/properties";
+import { PropertyAreaChart } from "@/features/analytics";
 export default function Home() {
   return (
     <main className="p-4 min-w-0 bg-[#ffffff] text-[#201b15] lg:px-6
@@ -11,7 +12,9 @@ export default function Home() {
           content="Manage your rental properties, track reservations, monitor your earnings, and grow your hosting business with the Lokestays Host Dashboard."
         />
       </Helmet>
-       <PropertiesTable
+      <section className="flex flex-col space-y-4 md:space-y-6">
+      <PropertyAreaChart />
+      <PropertiesTable
          hideCheckbox
          hidePagination
          hideSearch
@@ -19,6 +22,7 @@ export default function Home() {
          hideSorting
          pageSize={5}
        />
+       </section>
       </main>
     );
 }
