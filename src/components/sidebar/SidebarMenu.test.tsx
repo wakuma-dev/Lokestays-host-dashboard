@@ -12,12 +12,14 @@ vi.mock("@tanstack/react-router", () => ({
         children,
         onClick,
         "aria-current": ariaCurrent,
+        "aria-expanded": ariaExpanded,
         className
     }: {
         readonly to: string;
         readonly children: React.ReactNode;
         readonly onClick: () => void;
         readonly "aria-current"?: "page" | undefined;
+        readonly "aria-expanded"?: "true" | undefined;
         readonly className?: string
 }) => (
     <a href={to}
@@ -26,6 +28,7 @@ vi.mock("@tanstack/react-router", () => ({
         onClick?.()
        }}
        aria-current={ariaCurrent}
+       aria-expanded={ariaExpanded}
        className={className}>
         {children}
        </a>
@@ -61,10 +64,10 @@ describe("SidebarMenu", () => {
         });
         expect(navigation).toBeInTheDocument();
         expect(screen.getByRole("link", {
-            name: "/dashboard/i"
+            name: /dashboard/i
         })).toHaveAttribute("href", "/dashboard");
         expect(screen.getByRole("button", {
-            name: "/properties/i"
+            name: /properties/i
         })).toBeInTheDocument();
     });
     it("marks active top-level link with aria-current='page'", () => {
@@ -125,7 +128,7 @@ describe("SidebarMenu", () => {
     setupTestState({ pathname: "/dashboard", isCollapsed: true});
     render(<SidebarMenu variant="mobile" />);
     expect(screen.getByText("Dashboard")).toBeVisible();
-    expect(screen.getByText("properties")).toBeVisible();
+    expect(screen.getByText("Properties")).toBeVisible();
    });
    it("invokes onItemClick when a leaf link or sub-link is clicked", async () => {
     const user = userEvent.setup();

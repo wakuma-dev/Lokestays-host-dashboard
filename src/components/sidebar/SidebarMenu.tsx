@@ -262,7 +262,7 @@ export default function SidebarMenu({
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
-                    initial={{ height: 0, opacity: 0 }}
+                    initial={false}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.2, ease: "easeInOut" }}
@@ -277,6 +277,7 @@ export default function SidebarMenu({
                           to={sub.path}
                           onClick={onItemClick}
                           aria-current={isSubActive ? "page" : undefined}
+                          aria-expanded={isSubActive ? "true" : undefined}
                           className={`flex items-center gap-2.5 rounded-md py-2 px-3 text-[14px] leading-[18px] font-medium transition-colors ${
                             isSubActive
                               ? "bg-white/15 text-white font-semibold"
