@@ -48,6 +48,7 @@ export function MyCheckbox({ field }: CheckboxProps) {
         <Checkbox
           id={field.name}
           name={field.name}
+          aria-label="I agree to the Terms of Service and Privacy Policy"
           checked={field.state.value}
           onCheckedChange={(checked) => field.handleChange(checked)}
           onBlur={field.handleBlur}
@@ -55,36 +56,31 @@ export function MyCheckbox({ field }: CheckboxProps) {
           aria-describedby={hasErrors ? `${field.name}-errors` : undefined}
           className="mt-0.5 data-[invalid]:border-red-400 md:mt-0"
         />
-        <FieldLabel
-          htmlFor={field.name}
-          className="flex-1 min-w-0 font-normal text-[#222222] leading-snug"
-        >
-          I agree to the{" "}
+        <div className="flex-1 min-w-0 font-normal text-[#222222] leading-snug">
+          <FieldLabel htmlFor={field.name} className="inline">
+            I agree to the
+          </FieldLabel>{" "}
           <Link
             to="/terms-of-services"
             className="whitespace-nowrap underline underline-offset-4 text-primary"
             onClick={(event) => event.stopPropagation()}
           >
             Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link
+            to="/privacy-policy"
+            className="whitespace-nowrap underline underline-offset-4 text-primary"
+            onClick={(event) => event.stopPropagation()}
+          >
+            Privacy Policy
           </Link>
-          <span className="block sm:inline">
-            {" "}
-            and{" "}
-            <Link
-              to="/privacy-policy"
-              className="whitespace-nowrap underline underline-offset-4 text-primary"
-              onClick={(event) => event.stopPropagation()}
-            >
-              Privacy Policy
-            </Link>
-          </span>
-        </FieldLabel>
+        </div>
       </div>
       {errorMessage && (
         <FieldError
           id={`${field.name}-errors`}
-          className="text-red-400 text-xs"
-        >
+          className="text-red-400 text-xs">
           {errorMessage}
         </FieldError>
       )}
