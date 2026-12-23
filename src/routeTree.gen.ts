@@ -37,9 +37,6 @@ import { Route as OnboardingPropertiesStructureRouteImport } from './routes/_onb
 
 const AuthSignupLazyRouteImport = createFileRoute('/_auth/signup')()
 const MainMessagesLazyRouteImport = createFileRoute('/_main/messages')()
-const MainNotificationsLazyRouteImport = createFileRoute(
-  '/_main/notifications',
-)()
 const MainSettingsLazyRouteImport = createFileRoute('/_main/settings')()
 const MainAccountBusinessDetailsLazyRouteImport = createFileRoute(
   '/_main/account/businessDetails',
@@ -125,13 +122,6 @@ const MainMessagesLazyRoute = MainMessagesLazyRouteImport.update({
   getParentRoute: () => MainRoute,
 } as any).lazy(() =>
   import('./routes/_main/messages.lazy').then((d) => d.Route),
-)
-const MainNotificationsLazyRoute = MainNotificationsLazyRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => MainRoute,
-} as any).lazy(() =>
-  import('./routes/_main/notifications.lazy').then((d) => d.Route),
 )
 const MainPrivacyPolicyRoute = MainPrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
@@ -334,7 +324,6 @@ export interface FileRoutesByFullPath {
   '/terms-of-services': typeof MainTermsOfServicesRoute
   '/signup': typeof AuthSignupLazyRoute
   '/messages': typeof MainMessagesLazyRoute
-  '/notifications': typeof MainNotificationsLazyRoute
   '/settings': typeof MainSettingsLazyRoute
   '/properties/about': typeof OnboardingPropertiesAboutRoute
   '/properties/amenities': typeof OnboardingPropertiesAmenitiesRoute
@@ -370,7 +359,6 @@ export interface FileRoutesByTo {
   '/terms-of-services': typeof MainTermsOfServicesRoute
   '/signup': typeof AuthSignupLazyRoute
   '/messages': typeof MainMessagesLazyRoute
-  '/notifications': typeof MainNotificationsLazyRoute
   '/settings': typeof MainSettingsLazyRoute
   '/properties/about': typeof OnboardingPropertiesAboutRoute
   '/properties/amenities': typeof OnboardingPropertiesAmenitiesRoute
@@ -412,7 +400,6 @@ export interface FileRoutesById {
   '/_main/terms-of-services': typeof MainTermsOfServicesRoute
   '/_auth/signup': typeof AuthSignupLazyRoute
   '/_main/messages': typeof MainMessagesLazyRoute
-  '/_main/notifications': typeof MainNotificationsLazyRoute
   '/_main/settings': typeof MainSettingsLazyRoute
   '/_onboarding/properties/about': typeof OnboardingPropertiesAboutRoute
   '/_onboarding/properties/amenities': typeof OnboardingPropertiesAmenitiesRoute
@@ -452,7 +439,6 @@ export interface FileRouteTypes {
     | '/terms-of-services'
     | '/signup'
     | '/messages'
-    | '/notifications'
     | '/settings'
     | '/properties/about'
     | '/properties/amenities'
@@ -488,7 +474,6 @@ export interface FileRouteTypes {
     | '/terms-of-services'
     | '/signup'
     | '/messages'
-    | '/notifications'
     | '/settings'
     | '/properties/about'
     | '/properties/amenities'
@@ -529,7 +514,6 @@ export interface FileRouteTypes {
     | '/_main/terms-of-services'
     | '/_auth/signup'
     | '/_main/messages'
-    | '/_main/notifications'
     | '/_main/settings'
     | '/_onboarding/properties/about'
     | '/_onboarding/properties/amenities'
@@ -633,13 +617,6 @@ declare module '@tanstack/react-router' {
       path: '/messages'
       fullPath: '/messages'
       preLoaderRoute: typeof MainMessagesLazyRouteImport
-      parentRoute: typeof MainRoute
-    }
-    '/_main/notifications': {
-      id: '/_main/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof MainNotificationsLazyRouteImport
       parentRoute: typeof MainRoute
     }
     '/_main/privacy-policy': {
@@ -941,7 +918,6 @@ interface MainRouteChildren {
   MainPrivacyPolicyRoute: typeof MainPrivacyPolicyRoute
   MainTermsOfServicesRoute: typeof MainTermsOfServicesRoute
   MainMessagesLazyRoute: typeof MainMessagesLazyRoute
-  MainNotificationsLazyRoute: typeof MainNotificationsLazyRoute
   MainSettingsLazyRoute: typeof MainSettingsLazyRoute
   MainAccountBusinessDetailsLazyRoute: typeof MainAccountBusinessDetailsLazyRoute
   MainAccountProfileLazyRoute: typeof MainAccountProfileLazyRoute
@@ -960,7 +936,6 @@ const MainRouteChildren: MainRouteChildren = {
   MainPrivacyPolicyRoute: MainPrivacyPolicyRoute,
   MainTermsOfServicesRoute: MainTermsOfServicesRoute,
   MainMessagesLazyRoute: MainMessagesLazyRoute,
-  MainNotificationsLazyRoute: MainNotificationsLazyRoute,
   MainSettingsLazyRoute: MainSettingsLazyRoute,
   MainAccountBusinessDetailsLazyRoute: MainAccountBusinessDetailsLazyRoute,
   MainAccountProfileLazyRoute: MainAccountProfileLazyRoute,

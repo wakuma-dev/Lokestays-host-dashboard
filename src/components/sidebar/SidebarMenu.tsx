@@ -19,7 +19,6 @@ import {
   ArrowLeftRight,
   Banknote,
   MessageCircle,
-  Bell,
   UserRound,
   BriefcaseBusiness,
   ShieldCheck,
@@ -112,13 +111,7 @@ const sidebarLinks: readonly LinkItem[] = [
     path: "/messages",
     label: "Messages",
     icon: MessageCircle,
-  },
-  {
-    path: "/notifications",
-    label: "Notifications",
-    icon: Bell,
-  },
-  {
+  },{
     path: "/account/profile",
     label: "Account",
     icon: UserRound,

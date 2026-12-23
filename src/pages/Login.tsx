@@ -90,8 +90,7 @@ export default function Login() {
   return (
     <main
       className="w-full bg-[#FDFDFD] text-[#111111] dark:text-[#ffffff] dark:bg-[#0A0A0A] fixed inset-0 h-dvh flex items-center justify-center
-                     overflow-hidden overscroll-none"
-    >
+                     overflow-hidden overscroll-none">
       <Helmet>
         <title>Log in - Host dashboard | LokeStays</title>
         <meta
