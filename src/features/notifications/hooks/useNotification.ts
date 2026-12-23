@@ -139,7 +139,8 @@ export function useNotifications(): UseNotificationsResult {
   return {
     notifications: notifications ?? EMPTY_NOTIFICATIONS,
     unreadCount,
-    isLoading: Boolean(userId) && notifications === undefined,
+    isLoading:
+      Boolean(userId) && notifications === undefined && subscriptionError === null,
     error: subscriptionError,
     markAsRead,
     markAsReadAsync: markAsRead,
