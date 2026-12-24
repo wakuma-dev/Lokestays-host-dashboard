@@ -54,11 +54,10 @@ export function MyInput({
       ? "text"
       : "password"
     : type;
-  const hasError =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0;
-  const errorMessage = hasError
+  const errorMessage = field.state.meta.isTouched
     ? getErrorMessage(field.state.meta.errors)
     : undefined;
+  const hasError = Boolean(errorMessage);
   return (
     <Field className="flex flex-col space-y-0.5">
       <div className="relative">
