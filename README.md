@@ -4,6 +4,16 @@ A modern host management platform built for Lokestays, an Ethiopian property ren
 Lokestays Hosts is the host-facing application of the Lokestays platform. It enables property owners to manage their rental activities through a dedicated dashboard.
 
 The application focuses on providing a clean, responsive, and intuitive experience for managing property operations.
+
+## Screenshots
+### Homepage
+![Lokestays Home Page](./screenshots/home.png)
+### Properties
+![Lokestays Properties](./screenshots/properties.png)
+### Profile
+![Lokestays Profile](./screenshots/profile.png)
+### Business Details
+![Lokestays HomePage](./screenshots/business-details.png)
 ## Features
 - 📊 **Dashboard** — Overview of host activities and important metrics.
 - 🏠 **Property Management** — Manage property listings and monitor their approval status.
