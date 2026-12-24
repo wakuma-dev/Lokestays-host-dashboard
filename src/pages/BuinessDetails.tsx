@@ -16,7 +16,8 @@ export default function BusinessDetails() {
     }
   };
   return (
-    <main className="min-w-0 min-h-screen bg-[#ffffff] p-4 text-[#111] dark:bg-[#141A15] dark:text-[#fff] lg:px-6">
+    <main className="p-4 min-w-0 bg-[#ffffff] text-[#201b15] lg:px-6
+     dark:bg-[#0A0A0A] dark:text-[#FFFFFF]">
       <Helmet>
         <title>Business Details | Lokestays</title>
         <meta

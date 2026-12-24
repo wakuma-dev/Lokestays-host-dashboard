@@ -23,9 +23,10 @@ export default function Profile() {
     return <ProfileSkeleton />;
   }
   return (
-    <main className="min-w-0 p-4 lg:px-6 h-auto min-h-screen h-auto text-[#111] dark:text-[#fff] bg-[#ffffff] dark:bg-[#141A15]">
+    <main className="p-4 min-w-0 bg-[#ffffff] text-[#201b15] lg:px-6
+     dark:bg-[#0A0A0A] dark:text-[#FFFFFF]">
       <Helmet>
-        <title></title>
+        <title>My Profile | Lokestays</title>
         <meta name="description" content="" />
       </Helmet>
       {isError ? (
