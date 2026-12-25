@@ -1,7 +1,8 @@
 import { describe, vi, it, beforeEach } from "vitest";
 import  SidebarMenu from "./SidebarMenu";
 import userEvent from "@testing-library/user-event";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 import { useRouterState } from "@tanstack/react-router";
 import { useMenuStore } from "./sidebar.store";
 import React from "react";

@@ -1,7 +1,8 @@
 import { describe, vi, it, beforeEach } from "vitest";
 import Sidebar from "./Sidebar";
 import { useMenuStore } from "./sidebar.store";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 vi.mock("./sidebar.store", () => ({
     useMenuStore: vi.fn()
 }));

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { beforeEach, describe, vi, it, expect } from "vitest";
 import { MyCheckbox } from "../../components/FormCheckbox";
 import userEvent from "@testing-library/user-event";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 vi.mock("@tanstack/react-router", () => ({
     Link: ({
          children,

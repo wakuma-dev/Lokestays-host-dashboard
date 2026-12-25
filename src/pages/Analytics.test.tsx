@@ -1,6 +1,7 @@
 import { beforeEach, afterEach, vi, it, expect, describe } from "vitest";
 import { z } from "zod";
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { screen, cleanup, within } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 import { HelmetProvider } from "react-helmet-async";
 import Analytics from "./Analytics";
 const chartContractSchema = z.object({

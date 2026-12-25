@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { beforeEach, describe, vi, it, expect } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 import Login from "./Login";
 import { FirebaseError } from "firebase/app";
 import userEvent from "@testing-library/user-event";

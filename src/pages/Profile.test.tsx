@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 import userEvent from "@testing-library/user-event";
 import Profile from "./Profile";
 import { useAuthStore } from "@/features/auth";

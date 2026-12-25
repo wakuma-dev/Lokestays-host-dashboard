@@ -1,7 +1,8 @@
 import { describe, vi, it, expect } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { MyInput, type InputProps } from "../../components/FormInput";
-import { render, fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 vi.mock("@/components/ui/input", () => ({
     Input: (props: React.InputHTMLAttributes<HTMLInputElement>) => (
     <input {...props} />

@@ -1,5 +1,6 @@
 import { describe, vi, test, expect, beforeEach } from "vitest";
-import { screen, render } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { render } from "@/test/utils/render";
 interface AuthUser {
   uid: string;
 }
