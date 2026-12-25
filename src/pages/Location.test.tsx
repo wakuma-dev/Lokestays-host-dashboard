@@ -5,10 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PropertyLocation } from "../features/onboarding/types/location.types";
 import { useOnboardingStore } from "../features/onboarding/store/onboardingStore";
 import Location, { Location as NamedLocation } from "./Location";
-interface StoreSlice {
-  location: PropertyLocation | null;
-  setLocation: (location: PropertyLocation | null) => void;
-}
 const mockSetLocation = vi.fn<(location: PropertyLocation | null) => void>();
 let mockSavedLocation: PropertyLocation | null = null;
 let capturedMapEvents: {
