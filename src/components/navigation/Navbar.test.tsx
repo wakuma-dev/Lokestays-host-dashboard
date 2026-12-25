@@ -19,6 +19,9 @@ vi.mock("@/features/profile", () => ({
     ),
   ),
 }));
+vi.mock("@/features/notifications", () => ({
+  NotificationBell: () => <div data-testid="notification-bell" />,
+}));
 vi.mock("./MobileMenu", () => ({
   MobileMenu: vi.fn(
     ({
@@ -86,6 +89,7 @@ describe("Navbar", () => {
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
     expect(screen.getByTestId("theme-toggle")).toBeInTheDocument();
+    expect(screen.getByTestId("notification-bell")).toBeInTheDocument();
     expect(screen.getByTestId("profile-avatar")).toBeInTheDocument();
   });
   it("prioritizes profile.fullName over user.displayName when both exist", () => {
