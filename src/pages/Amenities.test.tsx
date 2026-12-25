@@ -2,57 +2,38 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { z } from "zod";
 import { AMENITY_CATEGORIES } from "@/features/onboarding/constants/amenities.constants";
 import type { PropertyAmenity } from "@/features/onboarding/types/onboarding.types";
 import { useOnboardingStore } from "@/features/onboarding/store/onboardingStore";
 import Amenities, { Amenities as NamedAmenities } from "./Amenities";
 const mockToggleAmenity = vi.fn<(amenity: PropertyAmenity) => void>();
-const storeStateSchema = z.object({
-  amenities: z.array(z.string()),
-});
-let mockAmenities: PropertyAmenity[] = [];
-vi.mock("@/features/onboarding/store/onboardingStore", () => ({
-  useOnboardingStore: vi.fn(),
-}));
-const mockedUseOnboardingStore = vi.mocked(useOnboardingStore);
-interface RenderResult {
-  rerenderWithAmenities: (nextAmenities: PropertyAmenity[]) => void;
-}
-function renderAmenities(
-  initialAmenities: PropertyAmenity[] = [],
-): RenderResult {
-  mockAmenities = storeStateSchema.parse({ amenities: initialAmenities })
-    .amenities as PropertyAmenity[];
-  mockedUseOnboardingStore.mockImplementation((selector) =>
-    selector({
-      amenities: mockAmenities,
-      toggleAmenity: mockToggleAmenity,
-    } as ReturnType<typeof useOnboardingStore.getState>),
-  );
-  const { rerender } = render(
+const actualToggleAmenity = useOnboardingStore.getState().toggleAmenity;
+function renderAmenities(initialAmenities: PropertyAmenity[] = []): void {
+  useOnboardingStore.setState({
+    amenities: initialAmenities,
+    toggleAmenity: mockToggleAmenity,
+  });
+  render(
     <HelmetProvider>
       <Amenities />
     </HelmetProvider>,
   );
-  return {
-    rerenderWithAmenities: (nextAmenities: PropertyAmenity[]) => {
-      mockAmenities = nextAmenities;
-      rerender(
-        <HelmetProvider>
-          <Amenities />
-        </HelmetProvider>,
-      );
-    },
-  };
 }
 describe("Amenities component", () => {
   beforeEach(() => {
     document.head.innerHTML = "";
     mockToggleAmenity.mockClear();
+    useOnboardingStore.setState({
+      amenities: [],
+      toggleAmenity: mockToggleAmenity,
+    });
   });
   afterEach(() => {
     cleanup();
+    useOnboardingStore.setState({
+      amenities: [],
+      toggleAmenity: actualToggleAmenity,
+    });
     vi.clearAllMocks();
   });
   it("exports the same memoized component as both named and default exports", () => {
@@ -123,12 +104,7 @@ describe("Amenities component", () => {
     expect(mockToggleAmenity).toHaveBeenCalledWith(firstAmenity.value);
   });
   it("renders successfully without a HelmetProvider boundary", () => {
-    mockedUseOnboardingStore.mockImplementation((selector) =>
-      selector({
-        amenities: ["wifi"],
-        toggleAmenity: mockToggleAmenity,
-      } as ReturnType<typeof useOnboardingStore.getState>),
-    );
+    useOnboardingStore.setState({ amenities: ["wifi"] });
     render(<Amenities />);
     expect(screen.getByRole("main")).toBeInTheDocument();
   });
