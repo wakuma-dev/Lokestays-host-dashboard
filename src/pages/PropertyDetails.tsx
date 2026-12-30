@@ -32,8 +32,7 @@ export default function PropertyDetails() {
   return (
     <main
       className="p-4 md:px-6 h-auto min-w-0 bg-[#ffffff] text-[#201b15]
-     dark:bg-[#0A0A0A] dark:text-[#FFFFFF]"
-    >
+     dark:bg-[#0A0A0A] dark:text-[#FFFFFF]">
       <Helmet>
         <title>Property Details | Lokestays</title>
         <meta
